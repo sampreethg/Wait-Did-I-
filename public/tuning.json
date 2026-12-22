@@ -1,0 +1,26 @@
+{
+  "observeSecondsScale": 1.0,
+  "stressRampRate": 2.15,
+  "sprintPenaltySeconds": 15,
+  "unsafeProbability": 0.48,
+  "presets": {
+    "calm": {
+      "observeSecondsScale": 1.25,
+      "stressRampRate": 1.2,
+      "sprintPenaltySeconds": 10,
+      "unsafeProbability": 0.42
+    },
+    "default": {
+      "observeSecondsScale": 1.0,
+      "stressRampRate": 2.15,
+      "sprintPenaltySeconds": 15,
+      "unsafeProbability": 0.48
+    },
+    "paranoia": {
+      "observeSecondsScale": 0.8,
+      "stressRampRate": 3.2,
+      "sprintPenaltySeconds": 18,
+      "unsafeProbability": 0.62
+    }
+  }
+}

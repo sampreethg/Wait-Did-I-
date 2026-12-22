@@ -1,0 +1,5243 @@
+{
+  "version": "2.0.0",
+  "levels": [
+    {
+      "id": "lvl-01-ironing",
+      "title": "Ironing before college",
+      "subtitle": "Your lecture starts in 20 minutes. Did you unplug the iron?",
+      "observeSeconds": 11,
+      "departureSeconds": 50,
+      "questionCount": 3,
+      "clutterLevel": "low",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "iron_plug",
+          "label": "Iron Power Plug",
+          "critical": true,
+          "safeVisualKey": "iron_plug_safe",
+          "unsafeVisualKey": "iron_plug_unsafe",
+          "safeLabel": "Unplugged from socket",
+          "unsafeLabel": "Still plugged in & hot",
+          "promptSafeOrUnsafe": "Was Iron Power Plug unplugged from socket, or still plugged in & hot?",
+          "hintText": "Recall the Iron Power Plug station: check whether it looked unplugged from socket.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "clothes_iron",
+          "label": "Clothes Iron",
+          "critical": true,
+          "safeVisualKey": "clothes_iron_safe",
+          "unsafeVisualKey": "clothes_iron_unsafe",
+          "safeLabel": "Resting upright · Off",
+          "unsafeLabel": "Face-down on board · Glowing",
+          "promptSafeOrUnsafe": "Was Clothes Iron resting upright · off, or face-down on board · glowing?",
+          "hintText": "Recall the Clothes Iron station: check whether it looked resting upright · off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "collar_switch",
+          "label": "Wall Switch",
+          "critical": true,
+          "safeVisualKey": "collar_switch_safe",
+          "unsafeVisualKey": "collar_switch_unsafe",
+          "safeLabel": "Switched OFF · Dark",
+          "unsafeLabel": "Switched ON · Red LED",
+          "promptSafeOrUnsafe": "Was Wall Switch switched off · dark, or switched on · red led?",
+          "hintText": "Recall the Wall Switch station: check whether it looked switched off · dark.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "room_fan",
+          "label": "Ceiling Fan",
+          "critical": false,
+          "safeVisualKey": "room_fan_safe",
+          "unsafeVisualKey": "room_fan_unsafe",
+          "safeLabel": "Speed dial at 0",
+          "unsafeLabel": "Spinning on full",
+          "promptSafeOrUnsafe": "Was Ceiling Fan speed dial at 0, or spinning on full?",
+          "hintText": "Recall the Ceiling Fan station: check whether it looked speed dial at 0.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-02-bathroom-rush",
+      "title": "Rushing out of the bathroom",
+      "subtitle": "Towel in hand, late already. Everything off in there?",
+      "observeSeconds": 10,
+      "departureSeconds": 48,
+      "questionCount": 3,
+      "clutterLevel": "low",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "geyser_switch",
+          "label": "Geyser Switch",
+          "critical": true,
+          "safeVisualKey": "geyser_switch_safe",
+          "unsafeVisualKey": "geyser_switch_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Red heater light ON",
+          "promptSafeOrUnsafe": "Was Geyser Switch switched off, or red heater light on?",
+          "hintText": "Recall the Geyser Switch station: check whether it looked switched off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "tap_faucet",
+          "label": "Washbasin Tap",
+          "critical": false,
+          "safeVisualKey": "tap_faucet_safe",
+          "unsafeVisualKey": "tap_faucet_unsafe",
+          "safeLabel": "Handle shut · Dry",
+          "unsafeLabel": "Dripping steadily",
+          "promptSafeOrUnsafe": "Was Washbasin Tap handle shut · dry, or dripping steadily?",
+          "hintText": "Recall the Washbasin Tap station: check whether it looked handle shut · dry.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "exhaust_fan",
+          "label": "Exhaust Fan",
+          "critical": false,
+          "safeVisualKey": "exhaust_fan_safe",
+          "unsafeVisualKey": "exhaust_fan_unsafe",
+          "safeLabel": "Blades still · Off",
+          "unsafeLabel": "Humming loudly",
+          "promptSafeOrUnsafe": "Was Exhaust Fan blades still · off, or humming loudly?",
+          "hintText": "Recall the Exhaust Fan station: check whether it looked blades still · off.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "shower_curtain",
+          "label": "Floor Drain Mat",
+          "critical": false,
+          "safeVisualKey": "shower_curtain_safe",
+          "unsafeVisualKey": "shower_curtain_unsafe",
+          "safeLabel": "Clear & dry",
+          "unsafeLabel": "Soaked & blocking drain",
+          "promptSafeOrUnsafe": "Was Floor Drain Mat clear & dry, or soaked & blocking drain?",
+          "hintText": "Recall the Floor Drain Mat station: check whether it looked clear & dry.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-03-breakfast",
+      "title": "Making breakfast",
+      "subtitle": "Toast packed, heading out. Check the stove before you bolt.",
+      "observeSeconds": 10,
+      "departureSeconds": 48,
+      "questionCount": 4,
+      "clutterLevel": "low",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "gas_stove",
+          "label": "Gas Stove Burner",
+          "critical": true,
+          "safeVisualKey": "gas_stove_safe",
+          "unsafeVisualKey": "gas_stove_unsafe",
+          "safeLabel": "Knob upright · Off",
+          "unsafeLabel": "Flame active · Left",
+          "promptSafeOrUnsafe": "Was Gas Stove Burner knob upright · off, or flame active · left?",
+          "hintText": "Recall the Gas Stove Burner station: check whether it looked knob upright · off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "toaster_lever",
+          "label": "Toaster Lever",
+          "critical": true,
+          "safeVisualKey": "toaster_lever_safe",
+          "unsafeVisualKey": "toaster_lever_unsafe",
+          "safeLabel": "Popped up · Cold",
+          "unsafeLabel": "Held down · Glowing coil",
+          "promptSafeOrUnsafe": "Was Toaster Lever popped up · cold, or held down · glowing coil?",
+          "hintText": "Recall the Toaster Lever station: check whether it looked popped up · cold.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "milk_pan",
+          "label": "Milk Saucepan",
+          "critical": false,
+          "safeVisualKey": "milk_pan_safe",
+          "unsafeVisualKey": "milk_pan_unsafe",
+          "safeLabel": "Off burner · Lid on",
+          "unsafeLabel": "Still on hot grate",
+          "promptSafeOrUnsafe": "Was Milk Saucepan off burner · lid on, or still on hot grate?",
+          "hintText": "Recall the Milk Saucepan station: check whether it looked off burner · lid on.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "fridge_door",
+          "label": "Fridge Door",
+          "critical": false,
+          "safeVisualKey": "fridge_door_safe",
+          "unsafeVisualKey": "fridge_door_unsafe",
+          "safeLabel": "Sealed flush",
+          "unsafeLabel": "Cracked ajar · Cold mist",
+          "promptSafeOrUnsafe": "Was Fridge Door sealed flush, or cracked ajar · cold mist?",
+          "hintText": "Recall the Fridge Door station: check whether it looked sealed flush.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-04-packing-bag",
+      "title": "Packing your bag",
+      "subtitle": "Running to catch your friend. Did everything make it inside?",
+      "observeSeconds": 10,
+      "departureSeconds": 46,
+      "questionCount": 4,
+      "clutterLevel": "low",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "laptop_charger",
+          "label": "Laptop Charger",
+          "critical": true,
+          "safeVisualKey": "laptop_charger_safe",
+          "unsafeVisualKey": "laptop_charger_unsafe",
+          "safeLabel": "Packed in side pouch",
+          "unsafeLabel": "Left plugged on bed",
+          "promptSafeOrUnsafe": "Was Laptop Charger packed in side pouch, or left plugged on bed?",
+          "hintText": "Recall the Laptop Charger station: check whether it looked packed in side pouch.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "id_card",
+          "label": "College ID Card",
+          "critical": true,
+          "safeVisualKey": "id_card_safe",
+          "unsafeVisualKey": "id_card_unsafe",
+          "safeLabel": "Clipped to front zip",
+          "unsafeLabel": "Lying on desk edge",
+          "promptSafeOrUnsafe": "Was College ID Card clipped to front zip, or lying on desk edge?",
+          "hintText": "Recall the College ID Card station: check whether it looked clipped to front zip.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "water_bottle",
+          "label": "Water Bottle",
+          "critical": false,
+          "safeVisualKey": "water_bottle_safe",
+          "unsafeVisualKey": "water_bottle_unsafe",
+          "safeLabel": "Cap tight · Upright",
+          "unsafeLabel": "Loose cap · Tipped",
+          "promptSafeOrUnsafe": "Was Water Bottle cap tight · upright, or loose cap · tipped?",
+          "hintText": "Recall the Water Bottle station: check whether it looked cap tight · upright.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bag_zip",
+          "label": "Main Backpack Zip",
+          "critical": false,
+          "safeVisualKey": "bag_zip_safe",
+          "unsafeVisualKey": "bag_zip_unsafe",
+          "safeLabel": "Fully zipped shut",
+          "unsafeLabel": "Wide open gap",
+          "promptSafeOrUnsafe": "Was Main Backpack Zip fully zipped shut, or wide open gap?",
+          "hintText": "Recall the Main Backpack Zip station: check whether it looked fully zipped shut.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-05-leaving-home",
+      "title": "Leaving home",
+      "subtitle": "Elevator doors closing. Did you double-lock the front door?",
+      "observeSeconds": 10,
+      "departureSeconds": 46,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "front_deadbolt",
+          "label": "Entry Deadbolt",
+          "critical": true,
+          "safeVisualKey": "front_deadbolt_safe",
+          "unsafeVisualKey": "front_deadbolt_unsafe",
+          "safeLabel": "Horizontal · Locked",
+          "unsafeLabel": "Angled · Unlocked",
+          "promptSafeOrUnsafe": "Was Entry Deadbolt horizontal · locked, or angled · unlocked?",
+          "hintText": "Recall the Entry Deadbolt station: check whether it looked horizontal · locked.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "gas_cylinder",
+          "label": "Cylinder Regulator",
+          "critical": true,
+          "safeVisualKey": "gas_cylinder_safe",
+          "unsafeVisualKey": "gas_cylinder_unsafe",
+          "safeLabel": "Lever OFF",
+          "unsafeLabel": "Lever open",
+          "promptSafeOrUnsafe": "Was Cylinder Regulator lever off, or lever open?",
+          "hintText": "Recall the Cylinder Regulator station: check whether it looked lever off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "kitchen_window",
+          "label": "Balcony Window",
+          "critical": false,
+          "safeVisualKey": "kitchen_window_safe",
+          "unsafeVisualKey": "kitchen_window_unsafe",
+          "safeLabel": "Latched shut",
+          "unsafeLabel": "Tilted open",
+          "promptSafeOrUnsafe": "Was Balcony Window latched shut, or tilted open?",
+          "hintText": "Recall the Balcony Window station: check whether it looked latched shut.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "porch_light",
+          "label": "Hallway Light",
+          "critical": false,
+          "safeVisualKey": "porch_light_safe",
+          "unsafeVisualKey": "porch_light_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Left burning",
+          "promptSafeOrUnsafe": "Was Hallway Light switched off, or left burning?",
+          "hintText": "Recall the Hallway Light station: check whether it looked switched off.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-06-shared-bathroom",
+      "title": "Using the shared bathroom",
+      "subtitle": "Next roommate is knocking. Did you leave anything behind?",
+      "observeSeconds": 9,
+      "departureSeconds": 45,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "phone_shelf",
+          "label": "Phone on Shelf",
+          "critical": true,
+          "safeVisualKey": "phone_shelf_safe",
+          "unsafeVisualKey": "phone_shelf_unsafe",
+          "safeLabel": "Back in your pocket",
+          "unsafeLabel": "Left on wet shelf",
+          "promptSafeOrUnsafe": "Was Phone on Shelf back in your pocket, or left on wet shelf?",
+          "hintText": "Recall the Phone on Shelf station: check whether it looked back in your pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "geyser_switch",
+          "label": "Shared Geyser",
+          "critical": true,
+          "safeVisualKey": "geyser_switch_safe",
+          "unsafeVisualKey": "geyser_switch_unsafe",
+          "safeLabel": "Turned OFF",
+          "unsafeLabel": "Left heating ON",
+          "promptSafeOrUnsafe": "Was Shared Geyser turned off, or left heating on?",
+          "hintText": "Recall the Shared Geyser station: check whether it looked turned off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "door_latch",
+          "label": "Door Latch",
+          "critical": false,
+          "safeVisualKey": "door_latch_safe",
+          "unsafeVisualKey": "door_latch_unsafe",
+          "safeLabel": "Unlatched smoothly",
+          "unsafeLabel": "Jammed halfway",
+          "promptSafeOrUnsafe": "Was Door Latch unlatched smoothly, or jammed halfway?",
+          "hintText": "Recall the Door Latch station: check whether it looked unlatched smoothly.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "soap_box",
+          "label": "Soap & Towel",
+          "critical": false,
+          "safeVisualKey": "soap_box_safe",
+          "unsafeVisualKey": "soap_box_unsafe",
+          "safeLabel": "Carried back out",
+          "unsafeLabel": "Left on hook",
+          "promptSafeOrUnsafe": "Was Soap & Towel carried back out, or left on hook?",
+          "hintText": "Recall the Soap & Towel station: check whether it looked carried back out.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-07-study-desk",
+      "title": "Leaving the study desk",
+      "subtitle": "Notes closed. Check your cables and lamps before heading out.",
+      "observeSeconds": 9,
+      "departureSeconds": 45,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "power_strip",
+          "label": "Extension Strip",
+          "critical": true,
+          "safeVisualKey": "power_strip_safe",
+          "unsafeVisualKey": "power_strip_unsafe",
+          "safeLabel": "Master switch OFF",
+          "unsafeLabel": "Overloaded · Red LED ON",
+          "promptSafeOrUnsafe": "Was Extension Strip master switch off, or overloaded · red led on?",
+          "hintText": "Recall the Extension Strip station: check whether it looked master switch off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "desk_lamp",
+          "label": "Study Lamp",
+          "critical": false,
+          "safeVisualKey": "desk_lamp_safe",
+          "unsafeVisualKey": "desk_lamp_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Shining hot on notes",
+          "promptSafeOrUnsafe": "Was Study Lamp switched off, or shining hot on notes?",
+          "hintText": "Recall the Study Lamp station: check whether it looked switched off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "earbuds_case",
+          "label": "Earbuds Case",
+          "critical": true,
+          "safeVisualKey": "earbuds_case_safe",
+          "unsafeVisualKey": "earbuds_case_unsafe",
+          "safeLabel": "Tucked in pocket",
+          "unsafeLabel": "Hidden under notebook",
+          "promptSafeOrUnsafe": "Was Earbuds Case tucked in pocket, or hidden under notebook?",
+          "hintText": "Recall the Earbuds Case station: check whether it looked tucked in pocket.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "usb_drive",
+          "label": "Assignment Pen Drive",
+          "critical": true,
+          "safeVisualKey": "usb_drive_safe",
+          "unsafeVisualKey": "usb_drive_unsafe",
+          "safeLabel": "In bag pocket",
+          "unsafeLabel": "Still in laptop port",
+          "promptSafeOrUnsafe": "Was Assignment Pen Drive in bag pocket, or still in laptop port?",
+          "hintText": "Recall the Assignment Pen Drive station: check whether it looked in bag pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-08-laundry",
+      "title": "Doing laundry",
+      "subtitle": "Machine cycle done. Ready to step away?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "washer_valve",
+          "label": "Inlet Water Tap",
+          "critical": false,
+          "safeVisualKey": "washer_valve_safe",
+          "unsafeVisualKey": "washer_valve_unsafe",
+          "safeLabel": "Shut off cleanly",
+          "unsafeLabel": "Pressurized & dripping",
+          "promptSafeOrUnsafe": "Was Inlet Water Tap shut off cleanly, or pressurized & dripping?",
+          "hintText": "Recall the Inlet Water Tap station: check whether it looked shut off cleanly.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "washer_power",
+          "label": "Washer Socket",
+          "critical": true,
+          "safeVisualKey": "washer_power_safe",
+          "unsafeVisualKey": "washer_power_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Blinking ON",
+          "promptSafeOrUnsafe": "Was Washer Socket switched off, or blinking on?",
+          "hintText": "Recall the Washer Socket station: check whether it looked switched off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "detergent_cap",
+          "label": "Detergent Lid",
+          "critical": false,
+          "safeVisualKey": "detergent_cap_safe",
+          "unsafeVisualKey": "detergent_cap_unsafe",
+          "safeLabel": "Screwed tight",
+          "unsafeLabel": "Left open near edge",
+          "promptSafeOrUnsafe": "Was Detergent Lid screwed tight, or left open near edge?",
+          "hintText": "Recall the Detergent Lid station: check whether it looked screwed tight.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "spin_lid",
+          "label": "Machine Door",
+          "critical": false,
+          "safeVisualKey": "spin_lid_safe",
+          "unsafeVisualKey": "spin_lid_unsafe",
+          "safeLabel": "Propped dry safely",
+          "unsafeLabel": "Latched wet & sealed",
+          "promptSafeOrUnsafe": "Was Machine Door propped dry safely, or latched wet & sealed?",
+          "hintText": "Recall the Machine Door station: check whether it looked propped dry safely.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-09-filling-water",
+      "title": "Filling water before it stops",
+      "subtitle": "Morning supply is almost over. Did the bucket overflow?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "motor_switch",
+          "label": "Water Pump Motor",
+          "critical": true,
+          "safeVisualKey": "motor_switch_safe",
+          "unsafeVisualKey": "motor_switch_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Humming dry ON",
+          "promptSafeOrUnsafe": "Was Water Pump Motor switched off, or humming dry on?",
+          "hintText": "Recall the Water Pump Motor station: check whether it looked switched off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bucket_tap",
+          "label": "Main Bucket Tap",
+          "critical": false,
+          "safeVisualKey": "bucket_tap_safe",
+          "unsafeVisualKey": "bucket_tap_unsafe",
+          "safeLabel": "Shut tight",
+          "unsafeLabel": "Overflowing puddle",
+          "promptSafeOrUnsafe": "Was Main Bucket Tap shut tight, or overflowing puddle?",
+          "hintText": "Recall the Main Bucket Tap station: check whether it looked shut tight.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "filter_knob",
+          "label": "Drinking Filter",
+          "critical": false,
+          "safeVisualKey": "filter_knob_safe",
+          "unsafeVisualKey": "filter_knob_unsafe",
+          "safeLabel": "Closed & level",
+          "unsafeLabel": "Trickling onto floor",
+          "promptSafeOrUnsafe": "Was Drinking Filter closed & level, or trickling onto floor?",
+          "hintText": "Recall the Drinking Filter station: check whether it looked closed & level.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "drum_lid",
+          "label": "Storage Drum Lid",
+          "critical": false,
+          "safeVisualKey": "drum_lid_safe",
+          "unsafeVisualKey": "drum_lid_unsafe",
+          "safeLabel": "Covered cleanly",
+          "unsafeLabel": "Left open wide",
+          "promptSafeOrUnsafe": "Was Storage Drum Lid covered cleanly, or left open wide?",
+          "hintText": "Recall the Storage Drum Lid station: check whether it looked covered cleanly.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-10-hostel-room",
+      "title": "Locking the hostel room",
+      "subtitle": "Warden round in 5 minutes. Every switch off and latched?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "padlock_hasp",
+          "label": "Main Padlock",
+          "critical": true,
+          "safeVisualKey": "padlock_hasp_safe",
+          "unsafeVisualKey": "padlock_hasp_unsafe",
+          "safeLabel": "Snapped & tug-tested",
+          "unsafeLabel": "Hanging unlatched",
+          "promptSafeOrUnsafe": "Was Main Padlock snapped & tug-tested, or hanging unlatched?",
+          "hintText": "Recall the Main Padlock station: check whether it looked snapped & tug-tested.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "kettle_plug",
+          "label": "Electric Kettle",
+          "critical": true,
+          "safeVisualKey": "kettle_plug_safe",
+          "unsafeVisualKey": "kettle_plug_unsafe",
+          "safeLabel": "Unplugged · Empty",
+          "unsafeLabel": "Plugged in & boiling",
+          "promptSafeOrUnsafe": "Was Electric Kettle unplugged · empty, or plugged in & boiling?",
+          "hintText": "Recall the Electric Kettle station: check whether it looked unplugged · empty.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "window_grill",
+          "label": "Window Bolt",
+          "critical": false,
+          "safeVisualKey": "window_grill_safe",
+          "unsafeVisualKey": "window_grill_unsafe",
+          "safeLabel": "Slide bolt engaged",
+          "unsafeLabel": "Unbolted & ajar",
+          "promptSafeOrUnsafe": "Was Window Bolt slide bolt engaged, or unbolted & ajar?",
+          "hintText": "Recall the Window Bolt station: check whether it looked slide bolt engaged.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "cupboard_lock",
+          "label": "Almirah Lock",
+          "critical": true,
+          "safeVisualKey": "cupboard_lock_safe",
+          "unsafeVisualKey": "cupboard_lock_unsafe",
+          "safeLabel": "Key turned locked",
+          "unsafeLabel": "Key still in keyhole",
+          "promptSafeOrUnsafe": "Was Almirah Lock key turned locked, or key still in keyhole?",
+          "hintText": "Recall the Almirah Lock station: check whether it looked key turned locked.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-11-start-scooter",
+      "title": "Starting the scooter",
+      "subtitle": "Kickstand up, helmet strapped. Wait—did you check everything?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "low",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "side_stand",
+          "label": "Side Stand",
+          "critical": true,
+          "safeVisualKey": "side_stand_safe",
+          "unsafeVisualKey": "side_stand_unsafe",
+          "safeLabel": "Fully retracted up",
+          "unsafeLabel": "Still dragging down",
+          "promptSafeOrUnsafe": "Was Side Stand fully retracted up, or still dragging down?",
+          "hintText": "Recall the Side Stand station: check whether it looked fully retracted up.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "helmet_buckle",
+          "label": "Helmet Strap",
+          "critical": true,
+          "safeVisualKey": "helmet_buckle_safe",
+          "unsafeVisualKey": "helmet_buckle_unsafe",
+          "safeLabel": "Clicked securely",
+          "unsafeLabel": "Flapping unbuckled",
+          "promptSafeOrUnsafe": "Was Helmet Strap clicked securely, or flapping unbuckled?",
+          "hintText": "Recall the Helmet Strap station: check whether it looked clicked securely.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "seat_lock",
+          "label": "Under-seat Latch",
+          "critical": false,
+          "safeVisualKey": "seat_lock_safe",
+          "unsafeVisualKey": "seat_lock_unsafe",
+          "safeLabel": "Pressed shut",
+          "unsafeLabel": "Popped ajar",
+          "promptSafeOrUnsafe": "Was Under-seat Latch pressed shut, or popped ajar?",
+          "hintText": "Recall the Under-seat Latch station: check whether it looked pressed shut.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "indicator_blink",
+          "label": "Turn Indicator",
+          "critical": false,
+          "safeVisualKey": "indicator_blink_safe",
+          "unsafeVisualKey": "indicator_blink_unsafe",
+          "safeLabel": "Canceled OFF",
+          "unsafeLabel": "Blinking left",
+          "promptSafeOrUnsafe": "Was Turn Indicator canceled off, or blinking left?",
+          "hintText": "Recall the Turn Indicator station: check whether it looked canceled off.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-12-petrol-stop",
+      "title": "Stopping for petrol",
+      "subtitle": "Pump attendant waved you through. Ready to pull away?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "fuel_cap",
+          "label": "Fuel Tank Cap",
+          "critical": true,
+          "safeVisualKey": "fuel_cap_safe",
+          "unsafeVisualKey": "fuel_cap_unsafe",
+          "safeLabel": "Twisted shut · Locked",
+          "unsafeLabel": "Hanging open",
+          "promptSafeOrUnsafe": "Was Fuel Tank Cap twisted shut · locked, or hanging open?",
+          "hintText": "Recall the Fuel Tank Cap station: check whether it looked twisted shut · locked.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "wallet_zip",
+          "label": "Wallet / Cash",
+          "critical": true,
+          "safeVisualKey": "wallet_zip_safe",
+          "unsafeVisualKey": "wallet_zip_unsafe",
+          "safeLabel": "Back in zipped pocket",
+          "unsafeLabel": "Resting on seat edge",
+          "promptSafeOrUnsafe": "Was Wallet / Cash back in zipped pocket, or resting on seat edge?",
+          "hintText": "Recall the Wallet / Cash station: check whether it looked back in zipped pocket.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "receipt_slip",
+          "label": "UPI Receipt Check",
+          "critical": false,
+          "safeVisualKey": "receipt_slip_safe",
+          "unsafeVisualKey": "receipt_slip_unsafe",
+          "safeLabel": "Payment confirmed",
+          "unsafeLabel": "Pending screen open",
+          "promptSafeOrUnsafe": "Was UPI Receipt Check payment confirmed, or pending screen open?",
+          "hintText": "Recall the UPI Receipt Check station: check whether it looked payment confirmed.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "seat_lock",
+          "label": "Seat Compartment",
+          "critical": false,
+          "safeVisualKey": "seat_lock_safe",
+          "unsafeVisualKey": "seat_lock_unsafe",
+          "safeLabel": "Clicked locked",
+          "unsafeLabel": "Unlatched gap",
+          "promptSafeOrUnsafe": "Was Seat Compartment clicked locked, or unlatched gap?",
+          "hintText": "Recall the Seat Compartment station: check whether it looked clicked locked.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-13-parking-scooter",
+      "title": "Parking the scooter",
+      "subtitle": "Walking into the crowd. Did you actually pull the key out?",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "ignition_key",
+          "label": "Ignition Key",
+          "critical": true,
+          "safeVisualKey": "ignition_key_safe",
+          "unsafeVisualKey": "ignition_key_unsafe",
+          "safeLabel": "Removed & in pocket",
+          "unsafeLabel": "Left in ignition",
+          "promptSafeOrUnsafe": "Was Ignition Key removed & in pocket, or left in ignition?",
+          "hintText": "Recall the Ignition Key station: check whether it looked removed & in pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "handle_lock",
+          "label": "Steering Handle Lock",
+          "critical": true,
+          "safeVisualKey": "handle_lock_safe",
+          "unsafeVisualKey": "handle_lock_unsafe",
+          "safeLabel": "Locked full-left",
+          "unsafeLabel": "Unlocked straight",
+          "promptSafeOrUnsafe": "Was Steering Handle Lock locked full-left, or unlocked straight?",
+          "hintText": "Recall the Steering Handle Lock station: check whether it looked locked full-left.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "headlight_sw",
+          "label": "Parking Headlight",
+          "critical": false,
+          "safeVisualKey": "headlight_sw_safe",
+          "unsafeVisualKey": "headlight_sw_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Draining battery ON",
+          "promptSafeOrUnsafe": "Was Parking Headlight switched off, or draining battery on?",
+          "hintText": "Recall the Parking Headlight station: check whether it looked switched off.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "helmet_chain",
+          "label": "Helmet Hook Lock",
+          "critical": false,
+          "safeVisualKey": "helmet_chain_safe",
+          "unsafeVisualKey": "helmet_chain_unsafe",
+          "safeLabel": "Locked inside seat",
+          "unsafeLabel": "Hanging loose",
+          "promptSafeOrUnsafe": "Was Helmet Hook Lock locked inside seat, or hanging loose?",
+          "hintText": "Recall the Helmet Hook Lock station: check whether it looked locked inside seat.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-14-bus-stop",
+      "title": "Waiting at the bus stop",
+      "subtitle": "Your bus just arrived. Grabbed all your stuff from the bench?",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "pass_card",
+          "label": "Bus Pass / Ticket",
+          "critical": true,
+          "safeVisualKey": "pass_card_safe",
+          "unsafeVisualKey": "pass_card_unsafe",
+          "safeLabel": "In hand ready",
+          "unsafeLabel": "Still in back pouch",
+          "promptSafeOrUnsafe": "Was Bus Pass / Ticket in hand ready, or still in back pouch?",
+          "hintText": "Recall the Bus Pass / Ticket station: check whether it looked in hand ready.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "umbrella_hook",
+          "label": "Folded Umbrella",
+          "critical": false,
+          "safeVisualKey": "umbrella_hook_safe",
+          "unsafeVisualKey": "umbrella_hook_unsafe",
+          "safeLabel": "Tucked in bag",
+          "unsafeLabel": "Left under bench",
+          "promptSafeOrUnsafe": "Was Folded Umbrella tucked in bag, or left under bench?",
+          "hintText": "Recall the Folded Umbrella station: check whether it looked tucked in bag.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "backpack_zip",
+          "label": "Side Zip Pocket",
+          "critical": false,
+          "safeVisualKey": "backpack_zip_safe",
+          "unsafeVisualKey": "backpack_zip_unsafe",
+          "safeLabel": "Zipped tight",
+          "unsafeLabel": "Phone peeking out",
+          "promptSafeOrUnsafe": "Was Side Zip Pocket zipped tight, or phone peeking out?",
+          "hintText": "Recall the Side Zip Pocket station: check whether it looked zipped tight.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "route_board",
+          "label": "Bus Route Number",
+          "critical": false,
+          "safeVisualKey": "route_board_safe",
+          "unsafeVisualKey": "route_board_unsafe",
+          "safeLabel": "Correct #42 confirmed",
+          "unsafeLabel": "Wrong express route",
+          "promptSafeOrUnsafe": "Was Bus Route Number correct #42 confirmed, or wrong express route?",
+          "hintText": "Recall the Bus Route Number station: check whether it looked correct #42 confirmed.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-15-getting-off-train",
+      "title": "Getting off the train",
+      "subtitle": "Doors chiming shut! Check your seat and overhead rack fast.",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "high",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "overhead_bag",
+          "label": "Overhead Duffel",
+          "critical": true,
+          "safeVisualKey": "overhead_bag_safe",
+          "unsafeVisualKey": "overhead_bag_unsafe",
+          "safeLabel": "In your hand",
+          "unsafeLabel": "Left on top rack",
+          "promptSafeOrUnsafe": "Was Overhead Duffel in your hand, or left on top rack?",
+          "hintText": "Recall the Overhead Duffel station: check whether it looked in your hand.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "phone_charge",
+          "label": "Seat Socket Charger",
+          "critical": true,
+          "safeVisualKey": "phone_charge_safe",
+          "unsafeVisualKey": "phone_charge_unsafe",
+          "safeLabel": "Unplugged & coiled",
+          "unsafeLabel": "Still in wall port",
+          "promptSafeOrUnsafe": "Was Seat Socket Charger unplugged & coiled, or still in wall port?",
+          "hintText": "Recall the Seat Socket Charger station: check whether it looked unplugged & coiled.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "ticket_stub",
+          "label": "Return Ticket",
+          "critical": false,
+          "safeVisualKey": "ticket_stub_safe",
+          "unsafeVisualKey": "ticket_stub_unsafe",
+          "safeLabel": "In shirt pocket",
+          "unsafeLabel": "Under seat cushion",
+          "promptSafeOrUnsafe": "Was Return Ticket in shirt pocket, or under seat cushion?",
+          "hintText": "Recall the Return Ticket station: check whether it looked in shirt pocket.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "earphone_case",
+          "label": "Wireless Earbuds",
+          "critical": false,
+          "safeVisualKey": "earphone_case_safe",
+          "unsafeVisualKey": "earphone_case_unsafe",
+          "safeLabel": "Zipped in pocket",
+          "unsafeLabel": "Resting on tray",
+          "promptSafeOrUnsafe": "Was Wireless Earbuds zipped in pocket, or resting on tray?",
+          "hintText": "Recall the Wireless Earbuds station: check whether it looked zipped in pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-16-leaving-classroom",
+      "title": "Leaving the classroom",
+      "subtitle": "Bell rang and everyone rushed out. Glance back at your bench.",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "projector_sw",
+          "label": "Projector Power",
+          "critical": true,
+          "safeVisualKey": "projector_sw_safe",
+          "unsafeVisualKey": "projector_sw_unsafe",
+          "safeLabel": "Shut down · Dark",
+          "unsafeLabel": "Blue fan glowing ON",
+          "promptSafeOrUnsafe": "Was Projector Power shut down · dark, or blue fan glowing on?",
+          "hintText": "Recall the Projector Power station: check whether it looked shut down · dark.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "id_lanyard",
+          "label": "Student ID Lanyard",
+          "critical": true,
+          "safeVisualKey": "id_lanyard_safe",
+          "unsafeVisualKey": "id_lanyard_unsafe",
+          "safeLabel": "Around neck",
+          "unsafeLabel": "Left on podium",
+          "promptSafeOrUnsafe": "Was Student ID Lanyard around neck, or left on podium?",
+          "hintText": "Recall the Student ID Lanyard station: check whether it looked around neck.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "notebook_stack",
+          "label": "Lab Manual",
+          "critical": false,
+          "safeVisualKey": "notebook_stack_safe",
+          "unsafeVisualKey": "notebook_stack_unsafe",
+          "safeLabel": "Inside backpack",
+          "unsafeLabel": "Flat on desk row",
+          "promptSafeOrUnsafe": "Was Lab Manual inside backpack, or flat on desk row?",
+          "hintText": "Recall the Lab Manual station: check whether it looked inside backpack.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "ac_remote",
+          "label": "AC Power Switch",
+          "critical": false,
+          "safeVisualKey": "ac_remote_safe",
+          "unsafeVisualKey": "ac_remote_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Beeping 18°C ON",
+          "promptSafeOrUnsafe": "Was AC Power Switch switched off, or beeping 18°c on?",
+          "hintText": "Recall the AC Power Switch station: check whether it looked switched off.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-17-computer-lab",
+      "title": "Leaving the computer lab",
+      "subtitle": "Lab assistant locking up. Did you sign out and take your drive?",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "account_logout",
+          "label": "PC Account Logout",
+          "critical": true,
+          "safeVisualKey": "account_logout_safe",
+          "unsafeVisualKey": "account_logout_unsafe",
+          "safeLabel": "Signed out cleanly",
+          "unsafeLabel": "Email still open",
+          "promptSafeOrUnsafe": "Was PC Account Logout signed out cleanly, or email still open?",
+          "hintText": "Recall the PC Account Logout station: check whether it looked signed out cleanly.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "usb_drive",
+          "label": "Code USB Drive",
+          "critical": true,
+          "safeVisualKey": "usb_drive_safe",
+          "unsafeVisualKey": "usb_drive_unsafe",
+          "safeLabel": "Packed in pouch",
+          "unsafeLabel": "Sticking out of tower",
+          "promptSafeOrUnsafe": "Was Code USB Drive packed in pouch, or sticking out of tower?",
+          "hintText": "Recall the Code USB Drive station: check whether it looked packed in pouch.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "monitor_pwr",
+          "label": "Monitor & UPS",
+          "critical": false,
+          "safeVisualKey": "monitor_pwr_safe",
+          "unsafeVisualKey": "monitor_pwr_unsafe",
+          "safeLabel": "Powered down",
+          "unsafeLabel": "Amber standby ON",
+          "promptSafeOrUnsafe": "Was Monitor & UPS powered down, or amber standby on?",
+          "hintText": "Recall the Monitor & UPS station: check whether it looked powered down.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "chair_tuck",
+          "label": "Lab Chair & Mouse",
+          "critical": false,
+          "safeVisualKey": "chair_tuck_safe",
+          "unsafeVisualKey": "chair_tuck_unsafe",
+          "safeLabel": "Neatly tucked",
+          "unsafeLabel": "Blocking aisle",
+          "promptSafeOrUnsafe": "Was Lab Chair & Mouse neatly tucked, or blocking aisle?",
+          "hintText": "Recall the Lab Chair & Mouse station: check whether it looked neatly tucked.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "lab_sheet",
+          "label": "Attendance Sign-off",
+          "critical": false,
+          "safeVisualKey": "lab_sheet_safe",
+          "unsafeVisualKey": "lab_sheet_unsafe",
+          "safeLabel": "Initials recorded",
+          "unsafeLabel": "Blank row",
+          "promptSafeOrUnsafe": "Was Attendance Sign-off initials recorded, or blank row?",
+          "hintText": "Recall the Attendance Sign-off station: check whether it looked initials recorded.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-18-science-exp",
+      "title": "Finishing a science experiment",
+      "subtitle": "Coats off, goggles hung. Every gas valve and burner sealed?",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "bunsen_valve",
+          "label": "Bunsen Gas Valve",
+          "critical": true,
+          "safeVisualKey": "bunsen_valve_safe",
+          "unsafeVisualKey": "bunsen_valve_unsafe",
+          "safeLabel": "Closed perpendicular",
+          "unsafeLabel": "Hissing pilot flame",
+          "promptSafeOrUnsafe": "Was Bunsen Gas Valve closed perpendicular, or hissing pilot flame?",
+          "hintText": "Recall the Bunsen Gas Valve station: check whether it looked closed perpendicular.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "chemical_cap",
+          "label": "Acid Reagent Bottle",
+          "critical": true,
+          "safeVisualKey": "chemical_cap_safe",
+          "unsafeVisualKey": "chemical_cap_unsafe",
+          "safeLabel": "Screw cap sealed",
+          "unsafeLabel": "Open uncapped rim",
+          "promptSafeOrUnsafe": "Was Acid Reagent Bottle screw cap sealed, or open uncapped rim?",
+          "hintText": "Recall the Acid Reagent Bottle station: check whether it looked screw cap sealed.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "fume_hood",
+          "label": "Fume Hood Sash",
+          "critical": false,
+          "safeVisualKey": "fume_hood_safe",
+          "unsafeVisualKey": "fume_hood_unsafe",
+          "safeLabel": "Lowered to safe line",
+          "unsafeLabel": "Raised wide open",
+          "promptSafeOrUnsafe": "Was Fume Hood Sash lowered to safe line, or raised wide open?",
+          "hintText": "Recall the Fume Hood Sash station: check whether it looked lowered to safe line.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "power_supply",
+          "label": "DC Power Supply",
+          "critical": true,
+          "safeVisualKey": "power_supply_safe",
+          "unsafeVisualKey": "power_supply_unsafe",
+          "safeLabel": "Voltage dial 0 · Off",
+          "unsafeLabel": "Red output active",
+          "promptSafeOrUnsafe": "Was DC Power Supply voltage dial 0 · off, or red output active?",
+          "hintText": "Recall the DC Power Supply station: check whether it looked voltage dial 0 · off.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "logbook_pen",
+          "label": "Observation Log",
+          "critical": false,
+          "safeVisualKey": "logbook_pen_safe",
+          "unsafeVisualKey": "logbook_pen_unsafe",
+          "safeLabel": "Stamped & packed",
+          "unsafeLabel": "Left on wet bench",
+          "promptSafeOrUnsafe": "Was Observation Log stamped & packed, or left on wet bench?",
+          "hintText": "Recall the Observation Log station: check whether it looked stamped & packed.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-19-library-books",
+      "title": "Returning library books",
+      "subtitle": "Stepping past the sensor gate. Did every book get scanned?",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "scan_receipt",
+          "label": "Return Receipt",
+          "critical": true,
+          "safeVisualKey": "scan_receipt_safe",
+          "unsafeVisualKey": "scan_receipt_unsafe",
+          "safeLabel": "All 3 cleared",
+          "unsafeLabel": "1 book still due",
+          "promptSafeOrUnsafe": "Was Return Receipt all 3 cleared, or 1 book still due?",
+          "hintText": "Recall the Return Receipt station: check whether it looked all 3 cleared.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "library_card",
+          "label": "Borrower Card",
+          "critical": true,
+          "safeVisualKey": "library_card_safe",
+          "unsafeVisualKey": "library_card_unsafe",
+          "safeLabel": "Back in wallet",
+          "unsafeLabel": "On counter tray",
+          "promptSafeOrUnsafe": "Was Borrower Card back in wallet, or on counter tray?",
+          "hintText": "Recall the Borrower Card station: check whether it looked back in wallet.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bookmark_note",
+          "label": "Hidden Notes / ID",
+          "critical": false,
+          "safeVisualKey": "bookmark_note_safe",
+          "unsafeVisualKey": "bookmark_note_unsafe",
+          "safeLabel": "Checked empty pages",
+          "unsafeLabel": "Slip left inside book",
+          "promptSafeOrUnsafe": "Was Hidden Notes / ID checked empty pages, or slip left inside book?",
+          "hintText": "Recall the Hidden Notes / ID station: check whether it looked checked empty pages.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bag_gate",
+          "label": "Bag Check Token",
+          "critical": false,
+          "safeVisualKey": "bag_gate_safe",
+          "unsafeVisualKey": "bag_gate_unsafe",
+          "safeLabel": "Collected back",
+          "unsafeLabel": "Still on rack hook",
+          "promptSafeOrUnsafe": "Was Bag Check Token collected back, or still on rack hook?",
+          "hintText": "Recall the Bag Check Token station: check whether it looked collected back.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-20-exam-hall",
+      "title": "Walking out of the exam hall",
+      "subtitle": "Final whistle blew. Breathe—check your roll number and hall ticket.",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "roll_number",
+          "label": "Roll Number Box",
+          "critical": true,
+          "safeVisualKey": "roll_number_safe",
+          "unsafeVisualKey": "roll_number_unsafe",
+          "safeLabel": "Filled & verified",
+          "unsafeLabel": "Left blank",
+          "promptSafeOrUnsafe": "Was Roll Number Box filled & verified, or left blank?",
+          "hintText": "Recall the Roll Number Box station: check whether it looked filled & verified.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "hall_ticket",
+          "label": "Hall Ticket Sheet",
+          "critical": true,
+          "safeVisualKey": "hall_ticket_safe",
+          "unsafeVisualKey": "hall_ticket_unsafe",
+          "safeLabel": "Tucked safely",
+          "unsafeLabel": "Left under desk",
+          "promptSafeOrUnsafe": "Was Hall Ticket Sheet tucked safely, or left under desk?",
+          "hintText": "Recall the Hall Ticket Sheet station: check whether it looked tucked safely.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "answer_tie",
+          "label": "Extra Sheet Thread",
+          "critical": false,
+          "safeVisualKey": "answer_tie_safe",
+          "unsafeVisualKey": "answer_tie_unsafe",
+          "safeLabel": "Knotted firmly",
+          "unsafeLabel": "Loose dangling sheet",
+          "promptSafeOrUnsafe": "Was Extra Sheet Thread knotted firmly, or loose dangling sheet?",
+          "hintText": "Recall the Extra Sheet Thread station: check whether it looked knotted firmly.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "pouch_calc",
+          "label": "Calculator & Pens",
+          "critical": false,
+          "safeVisualKey": "pouch_calc_safe",
+          "unsafeVisualKey": "pouch_calc_unsafe",
+          "safeLabel": "Packed in pouch",
+          "unsafeLabel": "Scattered on bench",
+          "promptSafeOrUnsafe": "Was Calculator & Pens packed in pouch, or scattered on bench?",
+          "hintText": "Recall the Calculator & Pens station: check whether it looked packed in pouch.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-21-canteen",
+      "title": "Eating at the canteen",
+      "subtitle": "Friends already at the stairs. Check your table before moving!",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "phone_table",
+          "label": "Phone on Table",
+          "critical": true,
+          "safeVisualKey": "phone_table_safe",
+          "unsafeVisualKey": "phone_table_unsafe",
+          "safeLabel": "In your hand",
+          "unsafeLabel": "Face-down by ketchup",
+          "promptSafeOrUnsafe": "Was Phone on Table in your hand, or face-down by ketchup?",
+          "hintText": "Recall the Phone on Table station: check whether it looked in your hand.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "upi_paid",
+          "label": "Counter Payment",
+          "critical": true,
+          "safeVisualKey": "upi_paid_safe",
+          "unsafeVisualKey": "upi_paid_unsafe",
+          "safeLabel": "Green tick confirmed",
+          "unsafeLabel": "Failed retry screen",
+          "promptSafeOrUnsafe": "Was Counter Payment green tick confirmed, or failed retry screen?",
+          "hintText": "Recall the Counter Payment station: check whether it looked green tick confirmed.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "tray_return",
+          "label": "Lunch Tray",
+          "critical": false,
+          "safeVisualKey": "tray_return_safe",
+          "unsafeVisualKey": "tray_return_unsafe",
+          "safeLabel": "Returned to bin",
+          "unsafeLabel": "Abandoned on bench",
+          "promptSafeOrUnsafe": "Was Lunch Tray returned to bin, or abandoned on bench?",
+          "hintText": "Recall the Lunch Tray station: check whether it looked returned to bin.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "glasses_case",
+          "label": "Sunglasses",
+          "critical": false,
+          "safeVisualKey": "glasses_case_safe",
+          "unsafeVisualKey": "glasses_case_unsafe",
+          "safeLabel": "On shirt collar",
+          "unsafeLabel": "Next to water jug",
+          "promptSafeOrUnsafe": "Was Sunglasses on shirt collar, or next to water jug?",
+          "hintText": "Recall the Sunglasses station: check whether it looked on shirt collar.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-22-atm",
+      "title": "Withdrawing cash at an ATM",
+      "subtitle": "Machine beeped loudly. Did you pull your card AND cash?",
+      "observeSeconds": 8,
+      "departureSeconds": 38,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "atm_card",
+          "label": "Debit Card Slot",
+          "critical": true,
+          "safeVisualKey": "atm_card_safe",
+          "unsafeVisualKey": "atm_card_unsafe",
+          "safeLabel": "Card back in wallet",
+          "unsafeLabel": "Sticking out of slot",
+          "promptSafeOrUnsafe": "Was Debit Card Slot card back in wallet, or sticking out of slot?",
+          "hintText": "Recall the Debit Card Slot station: check whether it looked card back in wallet.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "cash_tray",
+          "label": "Cash Dispenser",
+          "critical": true,
+          "safeVisualKey": "cash_tray_safe",
+          "unsafeVisualKey": "cash_tray_unsafe",
+          "safeLabel": "Bills pocketed safely",
+          "unsafeLabel": "Notes sitting in tray",
+          "promptSafeOrUnsafe": "Was Cash Dispenser bills pocketed safely, or notes sitting in tray?",
+          "hintText": "Recall the Cash Dispenser station: check whether it looked bills pocketed safely.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "screen_cancel",
+          "label": "Session Timeout",
+          "critical": false,
+          "safeVisualKey": "screen_cancel_safe",
+          "unsafeVisualKey": "screen_cancel_unsafe",
+          "safeLabel": "Welcome screen back",
+          "unsafeLabel": "PIN menu still active",
+          "promptSafeOrUnsafe": "Was Session Timeout welcome screen back, or pin menu still active?",
+          "hintText": "Recall the Session Timeout station: check whether it looked welcome screen back.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "pin_receipt",
+          "label": "Printed Receipt",
+          "critical": false,
+          "safeVisualKey": "pin_receipt_safe",
+          "unsafeVisualKey": "pin_receipt_unsafe",
+          "safeLabel": "Torn & pocketed",
+          "unsafeLabel": "Left hanging out",
+          "promptSafeOrUnsafe": "Was Printed Receipt torn & pocketed, or left hanging out?",
+          "hintText": "Recall the Printed Receipt station: check whether it looked torn & pocketed.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-23-leaving-cafe",
+      "title": "Leaving a café",
+      "subtitle": "Evening rain starting outside. Wait—is the register or cup left?",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "espresso_steam",
+          "label": "Espresso Steam Wand",
+          "critical": true,
+          "safeVisualKey": "espresso_steam_safe",
+          "unsafeVisualKey": "espresso_steam_unsafe",
+          "safeLabel": "Valve closed · Quiet",
+          "unsafeLabel": "Hissing steam active",
+          "promptSafeOrUnsafe": "Was Espresso Steam Wand valve closed · quiet, or hissing steam active?",
+          "hintText": "Recall the Espresso Steam Wand station: check whether it looked valve closed · quiet.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "cash_register",
+          "label": "Cash Register Drawer",
+          "critical": true,
+          "safeVisualKey": "cash_register_safe",
+          "unsafeVisualKey": "cash_register_unsafe",
+          "safeLabel": "Drawer shut & locked",
+          "unsafeLabel": "Popped open · Bills out",
+          "promptSafeOrUnsafe": "Was Cash Register Drawer drawer shut & locked, or popped open · bills out?",
+          "hintText": "Recall the Cash Register Drawer station: check whether it looked drawer shut & locked.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "patio_heater",
+          "label": "Standing Patio Heater",
+          "critical": true,
+          "safeVisualKey": "patio_heater_safe",
+          "unsafeVisualKey": "patio_heater_unsafe",
+          "safeLabel": "Dark cold hood",
+          "unsafeLabel": "Glowing amber heat",
+          "promptSafeOrUnsafe": "Was Standing Patio Heater dark cold hood, or glowing amber heat?",
+          "hintText": "Recall the Standing Patio Heater station: check whether it looked dark cold hood.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "pastry_case",
+          "label": "Glass Pastry Case",
+          "critical": false,
+          "safeVisualKey": "pastry_case_safe",
+          "unsafeVisualKey": "pastry_case_unsafe",
+          "safeLabel": "Sliding door sealed",
+          "unsafeLabel": "Panel slid ajar",
+          "promptSafeOrUnsafe": "Was Glass Pastry Case sliding door sealed, or panel slid ajar?",
+          "hintText": "Recall the Glass Pastry Case station: check whether it looked sliding door sealed.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "back_door",
+          "label": "Alley Exit Door",
+          "critical": true,
+          "safeVisualKey": "back_door_safe",
+          "unsafeVisualKey": "back_door_unsafe",
+          "safeLabel": "Latched · Green lock",
+          "unsafeLabel": "Cracked ajar · Light shaft",
+          "promptSafeOrUnsafe": "Was Alley Exit Door latched · green lock, or cracked ajar · light shaft?",
+          "hintText": "Recall the Alley Exit Door station: check whether it looked latched · green lock.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-24-printouts",
+      "title": "Collecting printouts",
+      "subtitle": "Shopkeeper handed a stack. Did you log out of the print PC?",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "email_signout",
+          "label": "Print Shop PC",
+          "critical": true,
+          "safeVisualKey": "email_signout_safe",
+          "unsafeVisualKey": "email_signout_unsafe",
+          "safeLabel": "Signed out · Closed",
+          "unsafeLabel": "Inbox still logged in",
+          "promptSafeOrUnsafe": "Was Print Shop PC signed out · closed, or inbox still logged in?",
+          "hintText": "Recall the Print Shop PC station: check whether it looked signed out · closed.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "page_count",
+          "label": "Printed Page Stack",
+          "critical": true,
+          "safeVisualKey": "page_count_safe",
+          "unsafeVisualKey": "page_count_unsafe",
+          "safeLabel": "All pages collated",
+          "unsafeLabel": "Missing last page",
+          "promptSafeOrUnsafe": "Was Printed Page Stack all pages collated, or missing last page?",
+          "hintText": "Recall the Printed Page Stack station: check whether it looked all pages collated.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "pen_drive",
+          "label": "USB Stick",
+          "critical": true,
+          "safeVisualKey": "pen_drive_safe",
+          "unsafeVisualKey": "pen_drive_unsafe",
+          "safeLabel": "Pulled out safely",
+          "unsafeLabel": "Left in front slot",
+          "promptSafeOrUnsafe": "Was USB Stick pulled out safely, or left in front slot?",
+          "hintText": "Recall the USB Stick station: check whether it looked pulled out safely.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "staple_folder",
+          "label": "Clear Folder",
+          "critical": false,
+          "safeVisualKey": "staple_folder_safe",
+          "unsafeVisualKey": "staple_folder_unsafe",
+          "safeLabel": "Tucked in bag",
+          "unsafeLabel": "Left on glass counter",
+          "promptSafeOrUnsafe": "Was Clear Folder tucked in bag, or left on glass counter?",
+          "hintText": "Recall the Clear Folder station: check whether it looked tucked in bag.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-25-sports-ground",
+      "title": "Leaving the sports ground",
+      "subtitle": "Floodlights dimming. Grabbed your gear from the dugout?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "jersey_kit",
+          "label": "Spare Kit Bag",
+          "critical": true,
+          "safeVisualKey": "jersey_kit_safe",
+          "unsafeVisualKey": "jersey_kit_unsafe",
+          "safeLabel": "Over shoulder",
+          "unsafeLabel": "Under dugout bench",
+          "promptSafeOrUnsafe": "Was Spare Kit Bag over shoulder, or under dugout bench?",
+          "hintText": "Recall the Spare Kit Bag station: check whether it looked over shoulder.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "watch_strap",
+          "label": "Sports Watch",
+          "critical": false,
+          "safeVisualKey": "watch_strap_safe",
+          "unsafeVisualKey": "watch_strap_unsafe",
+          "safeLabel": "On wrist secured",
+          "unsafeLabel": "Hanging on goalpost",
+          "promptSafeOrUnsafe": "Was Sports Watch on wrist secured, or hanging on goalpost?",
+          "hintText": "Recall the Sports Watch station: check whether it looked on wrist secured.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bottle_rack",
+          "label": "Water Flask",
+          "critical": false,
+          "safeVisualKey": "bottle_rack_safe",
+          "unsafeVisualKey": "bottle_rack_unsafe",
+          "safeLabel": "Packed in side mesh",
+          "unsafeLabel": "Rolling by sideline",
+          "promptSafeOrUnsafe": "Was Water Flask packed in side mesh, or rolling by sideline?",
+          "hintText": "Recall the Water Flask station: check whether it looked packed in side mesh.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "scooter_key",
+          "label": "Scooter Key Pouch",
+          "critical": true,
+          "safeVisualKey": "scooter_key_safe",
+          "unsafeVisualKey": "scooter_key_unsafe",
+          "safeLabel": "Zipped in shorts",
+          "unsafeLabel": "Sitting on bench",
+          "promptSafeOrUnsafe": "Was Scooter Key Pouch zipped in shorts, or sitting on bench?",
+          "hintText": "Recall the Scooter Key Pouch station: check whether it looked zipped in shorts.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-26-gym-locker",
+      "title": "Closing the gym locker",
+      "subtitle": "Post-workout haze. Did the padlock actually click shut?",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "locker_padlock",
+          "label": "Locker Padlock",
+          "critical": true,
+          "safeVisualKey": "locker_padlock_safe",
+          "unsafeVisualKey": "locker_padlock_unsafe",
+          "safeLabel": "Dial scrambled · Shut",
+          "unsafeLabel": "Loop unlatched open",
+          "promptSafeOrUnsafe": "Was Locker Padlock dial scrambled · shut, or loop unlatched open?",
+          "hintText": "Recall the Locker Padlock station: check whether it looked dial scrambled · shut.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "locker_phone",
+          "label": "Phone & Earbuds",
+          "critical": true,
+          "safeVisualKey": "locker_phone_safe",
+          "unsafeVisualKey": "locker_phone_unsafe",
+          "safeLabel": "Both in pocket",
+          "unsafeLabel": "One bud on shelf",
+          "promptSafeOrUnsafe": "Was Phone & Earbuds both in pocket, or one bud on shelf?",
+          "hintText": "Recall the Phone & Earbuds station: check whether it looked both in pocket.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "wrist_straps",
+          "label": "Gym Gloves / Belt",
+          "critical": false,
+          "safeVisualKey": "wrist_straps_safe",
+          "unsafeVisualKey": "wrist_straps_unsafe",
+          "safeLabel": "Stuffed inside bag",
+          "unsafeLabel": "Left hanging on peg",
+          "promptSafeOrUnsafe": "Was Gym Gloves / Belt stuffed inside bag, or left hanging on peg?",
+          "hintText": "Recall the Gym Gloves / Belt station: check whether it looked stuffed inside bag.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "towel_damp",
+          "label": "Bench Towel",
+          "critical": false,
+          "safeVisualKey": "towel_damp_safe",
+          "unsafeVisualKey": "towel_damp_unsafe",
+          "safeLabel": "In laundry sack",
+          "unsafeLabel": "Draped over bench",
+          "promptSafeOrUnsafe": "Was Bench Towel in laundry sack, or draped over bench?",
+          "hintText": "Recall the Bench Towel station: check whether it looked in laundry sack.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-27-swimming-pool",
+      "title": "Leaving the swimming pool",
+      "subtitle": "Chlorine smell fading. Check your locker, goggles, and card.",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "goggles_cap",
+          "label": "Goggles & Swim Cap",
+          "critical": false,
+          "safeVisualKey": "goggles_cap_safe",
+          "unsafeVisualKey": "goggles_cap_unsafe",
+          "safeLabel": "Tucked in dry bag",
+          "unsafeLabel": "On poolside tile",
+          "promptSafeOrUnsafe": "Was Goggles & Swim Cap tucked in dry bag, or on poolside tile?",
+          "hintText": "Recall the Goggles & Swim Cap station: check whether it looked tucked in dry bag.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "locker_keyband",
+          "label": "Locker Wristband",
+          "critical": true,
+          "safeVisualKey": "locker_keyband_safe",
+          "unsafeVisualKey": "locker_keyband_unsafe",
+          "safeLabel": "Returned / on wrist",
+          "unsafeLabel": "Left on shower hook",
+          "promptSafeOrUnsafe": "Was Locker Wristband returned / on wrist, or left on shower hook?",
+          "hintText": "Recall the Locker Wristband station: check whether it looked returned / on wrist.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "dry_wallet",
+          "label": "Waterproof Pouch",
+          "critical": true,
+          "safeVisualKey": "dry_wallet_safe",
+          "unsafeVisualKey": "dry_wallet_unsafe",
+          "safeLabel": "Sealed & zipped",
+          "unsafeLabel": "Left unzipped damp",
+          "promptSafeOrUnsafe": "Was Waterproof Pouch sealed & zipped, or left unzipped damp?",
+          "hintText": "Recall the Waterproof Pouch station: check whether it looked sealed & zipped.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "flip_flops",
+          "label": "Pool Sandals",
+          "critical": false,
+          "safeVisualKey": "flip_flops_safe",
+          "unsafeVisualKey": "flip_flops_unsafe",
+          "safeLabel": "Both packed neatly",
+          "unsafeLabel": "Single sandal left",
+          "promptSafeOrUnsafe": "Was Pool Sandals both packed neatly, or single sandal left?",
+          "hintText": "Recall the Pool Sandals station: check whether it looked both packed neatly.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-28-music-practice",
+      "title": "Finishing music practice",
+      "subtitle": "Studio timer ended. Power down the amp before unplugging!",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "amp_standby",
+          "label": "Guitar Amp Power",
+          "critical": true,
+          "safeVisualKey": "amp_standby_safe",
+          "unsafeVisualKey": "amp_standby_unsafe",
+          "safeLabel": "Switched OFF · Dark",
+          "unsafeLabel": "Amber standby glowing",
+          "promptSafeOrUnsafe": "Was Guitar Amp Power switched off · dark, or amber standby glowing?",
+          "hintText": "Recall the Guitar Amp Power station: check whether it looked switched off · dark.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "pedal_power",
+          "label": "Pedalboard Adapter",
+          "critical": false,
+          "safeVisualKey": "pedal_power_safe",
+          "unsafeVisualKey": "pedal_power_unsafe",
+          "safeLabel": "Unplugged cleanly",
+          "unsafeLabel": "Humming powered ON",
+          "promptSafeOrUnsafe": "Was Pedalboard Adapter unplugged cleanly, or humming powered on?",
+          "hintText": "Recall the Pedalboard Adapter station: check whether it looked unplugged cleanly.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "case_latches",
+          "label": "Instrument Case",
+          "critical": true,
+          "safeVisualKey": "case_latches_safe",
+          "unsafeVisualKey": "case_latches_unsafe",
+          "safeLabel": "All 3 latches snapped",
+          "unsafeLabel": "Middle latch flipped",
+          "promptSafeOrUnsafe": "Was Instrument Case all 3 latches snapped, or middle latch flipped?",
+          "hintText": "Recall the Instrument Case station: check whether it looked all 3 latches snapped.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "cable_coil",
+          "label": "Audio Patch Cable",
+          "critical": false,
+          "safeVisualKey": "cable_coil_safe",
+          "unsafeVisualKey": "cable_coil_unsafe",
+          "safeLabel": "Coiled in gig bag",
+          "unsafeLabel": "Tangled on floor",
+          "promptSafeOrUnsafe": "Was Audio Patch Cable coiled in gig bag, or tangled on floor?",
+          "hintText": "Recall the Audio Patch Cable station: check whether it looked coiled in gig bag.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-29-painting-cleanup",
+      "title": "Cleaning up after painting",
+      "subtitle": "Canvas looks great. Caps sealed and brushes soaking?",
+      "observeSeconds": 9,
+      "departureSeconds": 44,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "turpentine_lid",
+          "label": "Solvent Bottle",
+          "critical": true,
+          "safeVisualKey": "turpentine_lid_safe",
+          "unsafeVisualKey": "turpentine_lid_unsafe",
+          "safeLabel": "Cap sealed airtight",
+          "unsafeLabel": "Open fumes rising",
+          "promptSafeOrUnsafe": "Was Solvent Bottle cap sealed airtight, or open fumes rising?",
+          "hintText": "Recall the Solvent Bottle station: check whether it looked cap sealed airtight.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "paint_tubes",
+          "label": "Oil / Acrylic Tubes",
+          "critical": false,
+          "safeVisualKey": "paint_tubes_safe",
+          "unsafeVisualKey": "paint_tubes_unsafe",
+          "safeLabel": "Caps screwed tight",
+          "unsafeLabel": "Uncapped drying out",
+          "promptSafeOrUnsafe": "Was Oil / Acrylic Tubes caps screwed tight, or uncapped drying out?",
+          "hintText": "Recall the Oil / Acrylic Tubes station: check whether it looked caps screwed tight.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "brush_jar",
+          "label": "Wash Water Jar",
+          "critical": false,
+          "safeVisualKey": "brush_jar_safe",
+          "unsafeVisualKey": "brush_jar_unsafe",
+          "safeLabel": "Clean & level",
+          "unsafeLabel": "Tipping at table edge",
+          "promptSafeOrUnsafe": "Was Wash Water Jar clean & level, or tipping at table edge?",
+          "hintText": "Recall the Wash Water Jar station: check whether it looked clean & level.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "rag_bin",
+          "label": "Oily Cloth Rag",
+          "critical": true,
+          "safeVisualKey": "rag_bin_safe",
+          "unsafeVisualKey": "rag_bin_unsafe",
+          "safeLabel": "In metal lid bin",
+          "unsafeLabel": "Piled near lamp",
+          "promptSafeOrUnsafe": "Was Oily Cloth Rag in metal lid bin, or piled near lamp?",
+          "hintText": "Recall the Oily Cloth Rag station: check whether it looked in metal lid bin.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-30-photo-walk",
+      "title": "Wrapping up a photo walk",
+      "subtitle": "Golden hour ended. Check lens cap, SD card, and strap.",
+      "observeSeconds": 9,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "sd_card",
+          "label": "Camera SD Card",
+          "critical": true,
+          "safeVisualKey": "sd_card_safe",
+          "unsafeVisualKey": "sd_card_unsafe",
+          "safeLabel": "Clicked inside body",
+          "unsafeLabel": "Left in card reader",
+          "promptSafeOrUnsafe": "Was Camera SD Card clicked inside body, or left in card reader?",
+          "hintText": "Recall the Camera SD Card station: check whether it looked clicked inside body.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "lens_cap",
+          "label": "Front Lens Cap",
+          "critical": false,
+          "safeVisualKey": "lens_cap_safe",
+          "unsafeVisualKey": "lens_cap_unsafe",
+          "safeLabel": "Snapped firmly on",
+          "unsafeLabel": "Glass exposed bare",
+          "promptSafeOrUnsafe": "Was Front Lens Cap snapped firmly on, or glass exposed bare?",
+          "hintText": "Recall the Front Lens Cap station: check whether it looked snapped firmly on.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "camera_pwr",
+          "label": "Camera Power Switch",
+          "critical": false,
+          "safeVisualKey": "camera_pwr_safe",
+          "unsafeVisualKey": "camera_pwr_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "LCD glowing drain",
+          "promptSafeOrUnsafe": "Was Camera Power Switch switched off, or lcd glowing drain?",
+          "hintText": "Recall the Camera Power Switch station: check whether it looked switched off.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "tripod_plate",
+          "label": "Quick-Release Plate",
+          "critical": true,
+          "safeVisualKey": "tripod_plate_safe",
+          "unsafeVisualKey": "tripod_plate_unsafe",
+          "safeLabel": "In zipped pocket",
+          "unsafeLabel": "On stone railing",
+          "promptSafeOrUnsafe": "Was Quick-Release Plate in zipped pocket, or on stone railing?",
+          "hintText": "Recall the Quick-Release Plate station: check whether it looked in zipped pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-31-office-desk",
+      "title": "Stepping away from your office desk",
+      "subtitle": "Manager called you over. Did you lock your screen first?",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "screen_lock",
+          "label": "Laptop Screen Lock",
+          "critical": true,
+          "safeVisualKey": "screen_lock_safe",
+          "unsafeVisualKey": "screen_lock_unsafe",
+          "safeLabel": "Locked (Win+L)",
+          "unsafeLabel": "Confidential doc open",
+          "promptSafeOrUnsafe": "Was Laptop Screen Lock locked (win+l), or confidential doc open?",
+          "hintText": "Recall the Laptop Screen Lock station: check whether it looked locked (win+l).",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "badge_card",
+          "label": "Access ID Badge",
+          "critical": true,
+          "safeVisualKey": "badge_card_safe",
+          "unsafeVisualKey": "badge_card_unsafe",
+          "safeLabel": "Clipped on lanyard",
+          "unsafeLabel": "Flat on mousepad",
+          "promptSafeOrUnsafe": "Was Access ID Badge clipped on lanyard, or flat on mousepad?",
+          "hintText": "Recall the Access ID Badge station: check whether it looked clipped on lanyard.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "desk_drawer",
+          "label": "Petty Cash Drawer",
+          "critical": false,
+          "safeVisualKey": "desk_drawer_safe",
+          "unsafeVisualKey": "desk_drawer_unsafe",
+          "safeLabel": "Key turned locked",
+          "unsafeLabel": "Popped ajar slightly",
+          "promptSafeOrUnsafe": "Was Petty Cash Drawer key turned locked, or popped ajar slightly?",
+          "hintText": "Recall the Petty Cash Drawer station: check whether it looked key turned locked.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "coffee_mug",
+          "label": "Hot Coffee Cup",
+          "critical": false,
+          "safeVisualKey": "coffee_mug_safe",
+          "unsafeVisualKey": "coffee_mug_unsafe",
+          "safeLabel": "On coaster away",
+          "unsafeLabel": "Teetering near keyboard",
+          "promptSafeOrUnsafe": "Was Hot Coffee Cup on coaster away, or teetering near keyboard?",
+          "hintText": "Recall the Hot Coffee Cup station: check whether it looked on coaster away.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-32-meeting-room",
+      "title": "Leaving the meeting room",
+      "subtitle": "Next team walking in. Whiteboard wiped and HDMI free?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "hdmi_dongle",
+          "label": "HDMI / USB Dongle",
+          "critical": true,
+          "safeVisualKey": "hdmi_dongle_safe",
+          "unsafeVisualKey": "hdmi_dongle_unsafe",
+          "safeLabel": "Packed in sleeve",
+          "unsafeLabel": "Dangling on table",
+          "promptSafeOrUnsafe": "Was HDMI / USB Dongle packed in sleeve, or dangling on table?",
+          "hintText": "Recall the HDMI / USB Dongle station: check whether it looked packed in sleeve.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "board_wiped",
+          "label": "Client Whiteboard",
+          "critical": true,
+          "safeVisualKey": "board_wiped_safe",
+          "unsafeVisualKey": "board_wiped_unsafe",
+          "safeLabel": "Erased clean",
+          "unsafeLabel": "Private numbers left",
+          "promptSafeOrUnsafe": "Was Client Whiteboard erased clean, or private numbers left?",
+          "hintText": "Recall the Client Whiteboard station: check whether it looked erased clean.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "call_muted",
+          "label": "Conference Mic",
+          "critical": false,
+          "safeVisualKey": "call_muted_safe",
+          "unsafeVisualKey": "call_muted_unsafe",
+          "safeLabel": "Call ended cleanly",
+          "unsafeLabel": "Live green mic ring",
+          "promptSafeOrUnsafe": "Was Conference Mic call ended cleanly, or live green mic ring?",
+          "hintText": "Recall the Conference Mic station: check whether it looked call ended cleanly.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "room_ac",
+          "label": "AC & Lights",
+          "critical": false,
+          "safeVisualKey": "room_ac_safe",
+          "unsafeVisualKey": "room_ac_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Blasting empty room",
+          "promptSafeOrUnsafe": "Was AC & Lights switched off, or blasting empty room?",
+          "hintText": "Recall the AC & Lights station: check whether it looked switched off.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-33-pantry-break",
+      "title": "Taking a pantry break",
+      "subtitle": "Stand-up starts in 2 minutes. Did you leave the microwave running?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "micro_timer",
+          "label": "Microwave Timer",
+          "critical": true,
+          "safeVisualKey": "micro_timer_safe",
+          "unsafeVisualKey": "micro_timer_unsafe",
+          "safeLabel": "Reset 00:00 · Cold",
+          "unsafeLabel": "Running 2 min empty",
+          "promptSafeOrUnsafe": "Was Microwave Timer reset 00:00 · cold, or running 2 min empty?",
+          "hintText": "Recall the Microwave Timer station: check whether it looked reset 00:00 · cold.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "kettle_base",
+          "label": "Hot Water Kettle",
+          "critical": true,
+          "safeVisualKey": "kettle_base_safe",
+          "unsafeVisualKey": "kettle_base_unsafe",
+          "safeLabel": "Switched OFF · Docked",
+          "unsafeLabel": "Steaming switch down",
+          "promptSafeOrUnsafe": "Was Hot Water Kettle switched off · docked, or steaming switch down?",
+          "hintText": "Recall the Hot Water Kettle station: check whether it looked switched off · docked.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "badge_counter",
+          "label": "Office Badge",
+          "critical": true,
+          "safeVisualKey": "badge_counter_safe",
+          "unsafeVisualKey": "badge_counter_unsafe",
+          "safeLabel": "Back on shirt",
+          "unsafeLabel": "Beside sugar jar",
+          "promptSafeOrUnsafe": "Was Office Badge back on shirt, or beside sugar jar?",
+          "hintText": "Recall the Office Badge station: check whether it looked back on shirt.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "spill_wipe",
+          "label": "Coffee Counter",
+          "critical": false,
+          "safeVisualKey": "spill_wipe_safe",
+          "unsafeVisualKey": "spill_wipe_unsafe",
+          "safeLabel": "Wiped dry & clean",
+          "unsafeLabel": "Fresh dark puddle",
+          "promptSafeOrUnsafe": "Was Coffee Counter wiped dry & clean, or fresh dark puddle?",
+          "hintText": "Recall the Coffee Counter station: check whether it looked wiped dry & clean.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-34-server-room",
+      "title": "Locking the server room",
+      "subtitle": "Production alert quiet. Every rack latched and cooling nominal?",
+      "observeSeconds": 7,
+      "departureSeconds": 38,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "rack_cage",
+          "label": "Rack 4 Mesh Door",
+          "critical": true,
+          "safeVisualKey": "rack_cage_safe",
+          "unsafeVisualKey": "rack_cage_unsafe",
+          "safeLabel": "Key-latched shut",
+          "unsafeLabel": "Swung open wide",
+          "promptSafeOrUnsafe": "Was Rack 4 Mesh Door key-latched shut, or swung open wide?",
+          "hintText": "Recall the Rack 4 Mesh Door station: check whether it looked key-latched shut.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "crac_cooling",
+          "label": "Cooling AC Unit",
+          "critical": true,
+          "safeVisualKey": "crac_cooling_safe",
+          "unsafeVisualKey": "crac_cooling_unsafe",
+          "safeLabel": "Green 19°C active",
+          "unsafeLabel": "Amber fault OFF",
+          "promptSafeOrUnsafe": "Was Cooling AC Unit green 19°c active, or amber fault off?",
+          "hintText": "Recall the Cooling AC Unit station: check whether it looked green 19°c active.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "backup_drive",
+          "label": "Cold Backup Tray",
+          "critical": true,
+          "safeVisualKey": "backup_drive_safe",
+          "unsafeVisualKey": "backup_drive_unsafe",
+          "safeLabel": "Secured inside safe",
+          "unsafeLabel": "Sitting on top rail",
+          "promptSafeOrUnsafe": "Was Cold Backup Tray secured inside safe, or sitting on top rail?",
+          "hintText": "Recall the Cold Backup Tray station: check whether it looked secured inside safe.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bio_door",
+          "label": "Biometric Entry Door",
+          "critical": true,
+          "safeVisualKey": "bio_door_safe",
+          "unsafeVisualKey": "bio_door_unsafe",
+          "safeLabel": "Magnetic lock green",
+          "unsafeLabel": "Door propped by wedge",
+          "promptSafeOrUnsafe": "Was Biometric Entry Door magnetic lock green, or door propped by wedge?",
+          "hintText": "Recall the Biometric Entry Door station: check whether it looked magnetic lock green.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "kvm_session",
+          "label": "Root Console Screen",
+          "critical": false,
+          "safeVisualKey": "kvm_session_safe",
+          "unsafeVisualKey": "kvm_session_unsafe",
+          "safeLabel": "Logged out cleanly",
+          "unsafeLabel": "Live sudo shell open",
+          "promptSafeOrUnsafe": "Was Root Console Screen logged out cleanly, or live sudo shell open?",
+          "hintText": "Recall the Root Console Screen station: check whether it looked logged out cleanly.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-35-going-home-office",
+      "title": "Going home from the office",
+      "subtitle": "Late evening floor is empty. Shut down everything before the cab.",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "window_blind",
+          "label": "Corner Window Latch",
+          "critical": false,
+          "safeVisualKey": "window_blind_safe",
+          "unsafeVisualKey": "window_blind_unsafe",
+          "safeLabel": "Locked tight",
+          "unsafeLabel": "Open to night wind",
+          "promptSafeOrUnsafe": "Was Corner Window Latch locked tight, or open to night wind?",
+          "hintText": "Recall the Corner Window Latch station: check whether it looked locked tight.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "laptop_bag",
+          "label": "Work Laptop",
+          "critical": true,
+          "safeVisualKey": "laptop_bag_safe",
+          "unsafeVisualKey": "laptop_bag_unsafe",
+          "safeLabel": "Inside zipped bag",
+          "unsafeLabel": "Still docked at desk",
+          "promptSafeOrUnsafe": "Was Work Laptop inside zipped bag, or still docked at desk?",
+          "hintText": "Recall the Work Laptop station: check whether it looked inside zipped bag.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "floor_lights",
+          "label": "Bay Light Switch",
+          "critical": false,
+          "safeVisualKey": "floor_lights_safe",
+          "unsafeVisualKey": "floor_lights_unsafe",
+          "safeLabel": "All OFF",
+          "unsafeLabel": "Row B still glowing",
+          "promptSafeOrUnsafe": "Was Bay Light Switch all off, or row b still glowing?",
+          "hintText": "Recall the Bay Light Switch station: check whether it looked all off.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "printer_tray",
+          "label": "Sensitive Printout",
+          "critical": true,
+          "safeVisualKey": "printer_tray_safe",
+          "unsafeVisualKey": "printer_tray_unsafe",
+          "safeLabel": "Shredded / packed",
+          "unsafeLabel": "Sitting on tray",
+          "promptSafeOrUnsafe": "Was Sensitive Printout shredded / packed, or sitting on tray?",
+          "hintText": "Recall the Sensitive Printout station: check whether it looked shredded / packed.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "charger_brick",
+          "label": "Phone Charger",
+          "critical": false,
+          "safeVisualKey": "charger_brick_safe",
+          "unsafeVisualKey": "charger_brick_unsafe",
+          "safeLabel": "Coiled in pouch",
+          "unsafeLabel": "Hanging from socket",
+          "promptSafeOrUnsafe": "Was Phone Charger coiled in pouch, or hanging from socket?",
+          "hintText": "Recall the Phone Charger station: check whether it looked coiled in pouch.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-36-groceries",
+      "title": "Paying for groceries",
+      "subtitle": "Bags packed at the billing belt. Double-check your basket!",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "card_tap",
+          "label": "Bank Card on Reader",
+          "critical": true,
+          "safeVisualKey": "card_tap_safe",
+          "unsafeVisualKey": "card_tap_unsafe",
+          "safeLabel": "Back in wallet",
+          "unsafeLabel": "Flat on POS machine",
+          "promptSafeOrUnsafe": "Was Bank Card on Reader back in wallet, or flat on pos machine?",
+          "hintText": "Recall the Bank Card on Reader station: check whether it looked back in wallet.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "frozen_bag",
+          "label": "Chilled Milk Bag",
+          "critical": false,
+          "safeVisualKey": "frozen_bag_safe",
+          "unsafeVisualKey": "frozen_bag_unsafe",
+          "safeLabel": "In main tote",
+          "unsafeLabel": "Left behind divider",
+          "promptSafeOrUnsafe": "Was Chilled Milk Bag in main tote, or left behind divider?",
+          "hintText": "Recall the Chilled Milk Bag station: check whether it looked in main tote.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "receipt_bill",
+          "label": "Printed Bill",
+          "critical": false,
+          "safeVisualKey": "receipt_bill_safe",
+          "unsafeVisualKey": "receipt_bill_unsafe",
+          "safeLabel": "Tucked inside bag",
+          "unsafeLabel": "Still hanging out",
+          "promptSafeOrUnsafe": "Was Printed Bill tucked inside bag, or still hanging out?",
+          "hintText": "Recall the Printed Bill station: check whether it looked tucked inside bag.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "change_coins",
+          "label": "Cash Change",
+          "critical": true,
+          "safeVisualKey": "change_coins_safe",
+          "unsafeVisualKey": "change_coins_unsafe",
+          "safeLabel": "Pocketed cleanly",
+          "unsafeLabel": "In coin tray",
+          "promptSafeOrUnsafe": "Was Cash Change pocketed cleanly, or in coin tray?",
+          "hintText": "Recall the Cash Change station: check whether it looked pocketed cleanly.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-37-courier",
+      "title": "Sending a courier",
+      "subtitle": "Counter clerk taped the box. Address and seal double-checked?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "pin_code",
+          "label": "Recipient PIN Code",
+          "critical": true,
+          "safeVisualKey": "pin_code_safe",
+          "unsafeVisualKey": "pin_code_unsafe",
+          "safeLabel": "Verified digits",
+          "unsafeLabel": "Swapped last digit",
+          "promptSafeOrUnsafe": "Was Recipient PIN Code verified digits, or swapped last digit?",
+          "hintText": "Recall the Recipient PIN Code station: check whether it looked verified digits.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "tape_seal",
+          "label": "Box Flap Seal",
+          "critical": false,
+          "safeVisualKey": "tape_seal_safe",
+          "unsafeVisualKey": "tape_seal_unsafe",
+          "safeLabel": "H-taped tightly",
+          "unsafeLabel": "Corner peeling open",
+          "promptSafeOrUnsafe": "Was Box Flap Seal h-taped tightly, or corner peeling open?",
+          "hintText": "Recall the Box Flap Seal station: check whether it looked h-taped tightly.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "track_slip",
+          "label": "Tracking Slip",
+          "critical": true,
+          "safeVisualKey": "track_slip_safe",
+          "unsafeVisualKey": "track_slip_unsafe",
+          "safeLabel": "Photo saved + slip",
+          "unsafeLabel": "Dropped on counter",
+          "promptSafeOrUnsafe": "Was Tracking Slip photo saved + slip, or dropped on counter?",
+          "hintText": "Recall the Tracking Slip station: check whether it looked photo saved + slip.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "fragile_label",
+          "label": "Fragile Sticker",
+          "critical": false,
+          "safeVisualKey": "fragile_label_safe",
+          "unsafeVisualKey": "fragile_label_unsafe",
+          "safeLabel": "Stuck clearly on top",
+          "unsafeLabel": "Missing sticker",
+          "promptSafeOrUnsafe": "Was Fragile Sticker stuck clearly on top, or missing sticker?",
+          "hintText": "Recall the Fragile Sticker station: check whether it looked stuck clearly on top.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-38-medicine",
+      "title": "Buying medicine",
+      "subtitle": "Walking out of the pharmacy. Did you check the expiry & dose?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "expiry_date",
+          "label": "Expiry Date Check",
+          "critical": true,
+          "safeVisualKey": "expiry_date_safe",
+          "unsafeVisualKey": "expiry_date_unsafe",
+          "safeLabel": "2028 valid date",
+          "unsafeLabel": "Expired strip",
+          "promptSafeOrUnsafe": "Was Expiry Date Check 2028 valid date, or expired strip?",
+          "hintText": "Recall the Expiry Date Check station: check whether it looked 2028 valid date.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "prescription",
+          "label": "Prescription Paper",
+          "critical": true,
+          "safeVisualKey": "prescription_safe",
+          "unsafeVisualKey": "prescription_unsafe",
+          "safeLabel": "Folded in wallet",
+          "unsafeLabel": "Left by scanner",
+          "promptSafeOrUnsafe": "Was Prescription Paper folded in wallet, or left by scanner?",
+          "hintText": "Recall the Prescription Paper station: check whether it looked folded in wallet.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "dose_strip",
+          "label": "Night Dose Strip",
+          "critical": false,
+          "safeVisualKey": "dose_strip_safe",
+          "unsafeVisualKey": "dose_strip_unsafe",
+          "safeLabel": "Correct mg strength",
+          "unsafeLabel": "Wrong variant pack",
+          "promptSafeOrUnsafe": "Was Night Dose Strip correct mg strength, or wrong variant pack?",
+          "hintText": "Recall the Night Dose Strip station: check whether it looked correct mg strength.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "balance_upi",
+          "label": "Change / Receipt",
+          "critical": false,
+          "safeVisualKey": "balance_upi_safe",
+          "unsafeVisualKey": "balance_upi_unsafe",
+          "safeLabel": "Confirmed paid",
+          "unsafeLabel": "Pending balance",
+          "promptSafeOrUnsafe": "Was Change / Receipt confirmed paid, or pending balance?",
+          "hintText": "Recall the Change / Receipt station: check whether it looked confirmed paid.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-39-bank",
+      "title": "Visiting the bank",
+      "subtitle": "Stepping out through the glass doors. Got your originals back?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "id_original",
+          "label": "Original ID Card",
+          "critical": true,
+          "safeVisualKey": "id_original_safe",
+          "unsafeVisualKey": "id_original_unsafe",
+          "safeLabel": "Back in folder",
+          "unsafeLabel": "On teller tray",
+          "promptSafeOrUnsafe": "Was Original ID Card back in folder, or on teller tray?",
+          "hintText": "Recall the Original ID Card station: check whether it looked back in folder.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "passbook",
+          "label": "Stamped Passbook",
+          "critical": false,
+          "safeVisualKey": "passbook_safe",
+          "unsafeVisualKey": "passbook_unsafe",
+          "safeLabel": "Inside zip file",
+          "unsafeLabel": "Left at counter 2",
+          "promptSafeOrUnsafe": "Was Stamped Passbook inside zip file, or left at counter 2?",
+          "hintText": "Recall the Stamped Passbook station: check whether it looked inside zip file.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "checkbook",
+          "label": "Signed Cheque Slip",
+          "critical": true,
+          "safeVisualKey": "checkbook_safe",
+          "unsafeVisualKey": "checkbook_unsafe",
+          "safeLabel": "Counterfoil filled",
+          "unsafeLabel": "Loose unsigned leaf",
+          "promptSafeOrUnsafe": "Was Signed Cheque Slip counterfoil filled, or loose unsigned leaf?",
+          "hintText": "Recall the Signed Cheque Slip station: check whether it looked counterfoil filled.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "token_pen",
+          "label": "Desk Pen / Keys",
+          "critical": false,
+          "safeVisualKey": "token_pen_safe",
+          "unsafeVisualKey": "token_pen_unsafe",
+          "safeLabel": "Keys in pocket",
+          "unsafeLabel": "Left on fill desk",
+          "promptSafeOrUnsafe": "Was Desk Pen / Keys keys in pocket, or left on fill desk?",
+          "hintText": "Recall the Desk Pen / Keys station: check whether it looked keys in pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-40-parked-car",
+      "title": "Leaving a parked car",
+      "subtitle": "Halfway across the mall lot. Did you actually lock all 4 doors?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "car_headlights",
+          "label": "Sedan Headlights",
+          "critical": false,
+          "safeVisualKey": "car_headlights_safe",
+          "unsafeVisualKey": "car_headlights_unsafe",
+          "safeLabel": "Dark · Auto OFF",
+          "unsafeLabel": "Beams blazing ON",
+          "promptSafeOrUnsafe": "Was Sedan Headlights dark · auto off, or beams blazing on?",
+          "hintText": "Recall the Sedan Headlights station: check whether it looked dark · auto off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "handbrake_up",
+          "label": "Parking Handbrake",
+          "critical": true,
+          "safeVisualKey": "handbrake_up_safe",
+          "unsafeVisualKey": "handbrake_up_unsafe",
+          "safeLabel": "Pulled firmly up",
+          "unsafeLabel": "Flat disengaged",
+          "promptSafeOrUnsafe": "Was Parking Handbrake pulled firmly up, or flat disengaged?",
+          "hintText": "Recall the Parking Handbrake station: check whether it looked pulled firmly up.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "rear_window",
+          "label": "Back Seat Window",
+          "critical": true,
+          "safeVisualKey": "rear_window_safe",
+          "unsafeVisualKey": "rear_window_unsafe",
+          "safeLabel": "Rolled fully shut",
+          "unsafeLabel": "2-inch open gap",
+          "promptSafeOrUnsafe": "Was Back Seat Window rolled fully shut, or 2-inch open gap?",
+          "hintText": "Recall the Back Seat Window station: check whether it looked rolled fully shut.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "key_fob",
+          "label": "Central Door Lock",
+          "critical": true,
+          "safeVisualKey": "key_fob_safe",
+          "unsafeVisualKey": "key_fob_unsafe",
+          "safeLabel": "Mirrors folded · Locked",
+          "unsafeLabel": "Unlocked blinking",
+          "promptSafeOrUnsafe": "Was Central Door Lock mirrors folded · locked, or unlocked blinking?",
+          "hintText": "Recall the Central Door Lock station: check whether it looked mirrors folded · locked.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "dash_bag",
+          "label": "Valuable Bag Inside",
+          "critical": false,
+          "safeVisualKey": "dash_bag_safe",
+          "unsafeVisualKey": "dash_bag_unsafe",
+          "safeLabel": "Hidden in trunk",
+          "unsafeLabel": "Visible on front seat",
+          "promptSafeOrUnsafe": "Was Valuable Bag Inside hidden in trunk, or visible on front seat?",
+          "hintText": "Recall the Valuable Bag Inside station: check whether it looked hidden in trunk.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-41-packing-trip",
+      "title": "Packing the night before a trip",
+      "subtitle": "Alarm set for 4:30 AM. Check the essentials one final time.",
+      "observeSeconds": 8,
+      "departureSeconds": 42,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "passport_id",
+          "label": "Passport & Tickets",
+          "critical": true,
+          "safeVisualKey": "passport_id_safe",
+          "unsafeVisualKey": "passport_id_unsafe",
+          "safeLabel": "In travel organizer",
+          "unsafeLabel": "Under bedside book",
+          "promptSafeOrUnsafe": "Was Passport & Tickets in travel organizer, or under bedside book?",
+          "hintText": "Recall the Passport & Tickets station: check whether it looked in travel organizer.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "power_bank",
+          "label": "Charged Power Bank",
+          "critical": false,
+          "safeVisualKey": "power_bank_safe",
+          "unsafeVisualKey": "power_bank_unsafe",
+          "safeLabel": "100% green · Packed",
+          "unsafeLabel": "Low red on charger",
+          "promptSafeOrUnsafe": "Was Charged Power Bank 100% green · packed, or low red on charger?",
+          "hintText": "Recall the Charged Power Bank station: check whether it looked 100% green · packed.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "travel_adapter",
+          "label": "Universal Adapter",
+          "critical": false,
+          "safeVisualKey": "travel_adapter_safe",
+          "unsafeVisualKey": "travel_adapter_unsafe",
+          "safeLabel": "Inside side pouch",
+          "unsafeLabel": "Left in wall socket",
+          "promptSafeOrUnsafe": "Was Universal Adapter inside side pouch, or left in wall socket?",
+          "hintText": "Recall the Universal Adapter station: check whether it looked inside side pouch.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "liquids_zip",
+          "label": "Toiletry Zip Bag",
+          "critical": false,
+          "safeVisualKey": "liquids_zip_safe",
+          "unsafeVisualKey": "liquids_zip_unsafe",
+          "safeLabel": "Leak-proof sealed",
+          "unsafeLabel": "Unzipped shampoo",
+          "promptSafeOrUnsafe": "Was Toiletry Zip Bag leak-proof sealed, or unzipped shampoo?",
+          "hintText": "Recall the Toiletry Zip Bag station: check whether it looked leak-proof sealed.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "med_kit",
+          "label": "Personal Med Kit",
+          "critical": true,
+          "safeVisualKey": "med_kit_safe",
+          "unsafeVisualKey": "med_kit_unsafe",
+          "safeLabel": "Packed in carry-on",
+          "unsafeLabel": "On bathroom ledge",
+          "promptSafeOrUnsafe": "Was Personal Med Kit packed in carry-on, or on bathroom ledge?",
+          "hintText": "Recall the Personal Med Kit station: check whether it looked packed in carry-on.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-42-cab-exit",
+      "title": "Getting out of a cab",
+      "subtitle": "Driver pulling into traffic! Quick scan of the back seat.",
+      "observeSeconds": 7,
+      "departureSeconds": 36,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "back_phone",
+          "label": "Phone on Seat",
+          "critical": true,
+          "safeVisualKey": "back_phone_safe",
+          "unsafeVisualKey": "back_phone_unsafe",
+          "safeLabel": "In your coat pocket",
+          "unsafeLabel": "Black case on seat",
+          "promptSafeOrUnsafe": "Was Phone on Seat in your coat pocket, or black case on seat?",
+          "hintText": "Recall the Phone on Seat station: check whether it looked in your coat pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "trunk_bag",
+          "label": "Boot / Trunk Suitcase",
+          "critical": true,
+          "safeVisualKey": "trunk_bag_safe",
+          "unsafeVisualKey": "trunk_bag_unsafe",
+          "safeLabel": "Rolled beside you",
+          "unsafeLabel": "Still inside trunk",
+          "promptSafeOrUnsafe": "Was Boot / Trunk Suitcase rolled beside you, or still inside trunk?",
+          "hintText": "Recall the Boot / Trunk Suitcase station: check whether it looked rolled beside you.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "door_shut",
+          "label": "Rear Cab Door",
+          "critical": false,
+          "safeVisualKey": "door_shut_safe",
+          "unsafeVisualKey": "door_shut_unsafe",
+          "safeLabel": "Closed securely",
+          "unsafeLabel": "Bounced half-latched",
+          "promptSafeOrUnsafe": "Was Rear Cab Door closed securely, or bounced half-latched?",
+          "hintText": "Recall the Rear Cab Door station: check whether it looked closed securely.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "fare_paid",
+          "label": "Digital Fare Receipt",
+          "critical": false,
+          "safeVisualKey": "fare_paid_safe",
+          "unsafeVisualKey": "fare_paid_unsafe",
+          "safeLabel": "Paid green check",
+          "unsafeLabel": "Driver waiting",
+          "promptSafeOrUnsafe": "Was Digital Fare Receipt paid green check, or driver waiting?",
+          "hintText": "Recall the Digital Fare Receipt station: check whether it looked paid green check.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-43-airport-security",
+      "title": "Clearing airport security",
+      "subtitle": "Boarding group called soon. Did you clear every plastic tray?",
+      "observeSeconds": 7,
+      "departureSeconds": 36,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "laptop_tray",
+          "label": "Laptop Tray",
+          "critical": true,
+          "safeVisualKey": "laptop_tray_safe",
+          "unsafeVisualKey": "laptop_tray_unsafe",
+          "safeLabel": "Inside backpack",
+          "unsafeLabel": "Left on conveyor",
+          "promptSafeOrUnsafe": "Was Laptop Tray inside backpack, or left on conveyor?",
+          "hintText": "Recall the Laptop Tray station: check whether it looked inside backpack.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "watch_belt",
+          "label": "Watch & Belt Tray",
+          "critical": false,
+          "safeVisualKey": "watch_belt_safe",
+          "unsafeVisualKey": "watch_belt_unsafe",
+          "safeLabel": "Back on wrist/waist",
+          "unsafeLabel": "Sitting in gray bin",
+          "promptSafeOrUnsafe": "Was Watch & Belt Tray back on wrist/waist, or sitting in gray bin?",
+          "hintText": "Recall the Watch & Belt Tray station: check whether it looked back on wrist/waist.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "boarding_pass",
+          "label": "Boarding Pass & ID",
+          "critical": true,
+          "safeVisualKey": "boarding_pass_safe",
+          "unsafeVisualKey": "boarding_pass_unsafe",
+          "safeLabel": "In front jacket",
+          "unsafeLabel": "At scanner desk",
+          "promptSafeOrUnsafe": "Was Boarding Pass & ID in front jacket, or at scanner desk?",
+          "hintText": "Recall the Boarding Pass & ID station: check whether it looked in front jacket.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "carryon_zip",
+          "label": "Carry-On Main Zip",
+          "critical": false,
+          "safeVisualKey": "carryon_zip_safe",
+          "unsafeVisualKey": "carryon_zip_unsafe",
+          "safeLabel": "Locked & clipped",
+          "unsafeLabel": "Bulging half-open",
+          "promptSafeOrUnsafe": "Was Carry-On Main Zip locked & clipped, or bulging half-open?",
+          "hintText": "Recall the Carry-On Main Zip station: check whether it looked locked & clipped.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "jacket_pocket",
+          "label": "Jacket Pocket Check",
+          "critical": false,
+          "safeVisualKey": "jacket_pocket_safe",
+          "unsafeVisualKey": "jacket_pocket_unsafe",
+          "safeLabel": "Checked empty",
+          "unsafeLabel": "Powerbank left loose",
+          "promptSafeOrUnsafe": "Was Jacket Pocket Check checked empty, or powerbank left loose?",
+          "hintText": "Recall the Jacket Pocket Check station: check whether it looked checked empty.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-44-hotel-dinner",
+      "title": "Leaving the hotel room for dinner",
+      "subtitle": "Elevator chime down the hall. Safe locked & keycard on you?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "keycard_grab",
+          "label": "Room Keycard",
+          "critical": true,
+          "safeVisualKey": "keycard_grab_safe",
+          "unsafeVisualKey": "keycard_grab_unsafe",
+          "safeLabel": "In wallet/pocket",
+          "unsafeLabel": "Still in wall slot",
+          "promptSafeOrUnsafe": "Was Room Keycard in wallet/pocket, or still in wall slot?",
+          "hintText": "Recall the Room Keycard station: check whether it looked in wallet/pocket.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "room_safe",
+          "label": "Digital Safe Door",
+          "critical": true,
+          "safeVisualKey": "room_safe_safe",
+          "unsafeVisualKey": "room_safe_unsafe",
+          "safeLabel": "Locked · Green LED",
+          "unsafeLabel": "Ajar with passport",
+          "promptSafeOrUnsafe": "Was Digital Safe Door locked · green led, or ajar with passport?",
+          "hintText": "Recall the Digital Safe Door station: check whether it looked locked · green led.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "balcony_lock",
+          "label": "Balcony Sliding Door",
+          "critical": true,
+          "safeVisualKey": "balcony_lock_safe",
+          "unsafeVisualKey": "balcony_lock_unsafe",
+          "safeLabel": "Latch flipped down",
+          "unsafeLabel": "Unlatched curtain",
+          "promptSafeOrUnsafe": "Was Balcony Sliding Door latch flipped down, or unlatched curtain?",
+          "hintText": "Recall the Balcony Sliding Door station: check whether it looked latch flipped down.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "ac_card",
+          "label": "Thermo & Iron",
+          "critical": false,
+          "safeVisualKey": "ac_card_safe",
+          "unsafeVisualKey": "ac_card_unsafe",
+          "safeLabel": "Unplugged off",
+          "unsafeLabel": "Heating on desk",
+          "promptSafeOrUnsafe": "Was Thermo & Iron unplugged off, or heating on desk?",
+          "hintText": "Recall the Thermo & Iron station: check whether it looked unplugged off.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-45-hotel-checkout",
+      "title": "Checking out of the hotel",
+      "subtitle": "Cab waiting outside lobby. Did you check behind the bed & charger?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "bedside_plug",
+          "label": "Wall Charger Brick",
+          "critical": true,
+          "safeVisualKey": "bedside_plug_safe",
+          "unsafeVisualKey": "bedside_plug_unsafe",
+          "safeLabel": "Packed in pouch",
+          "unsafeLabel": "Behind nightstand",
+          "promptSafeOrUnsafe": "Was Wall Charger Brick packed in pouch, or behind nightstand?",
+          "hintText": "Recall the Wall Charger Brick station: check whether it looked packed in pouch.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "bath_kit",
+          "label": "Bathroom Vanity",
+          "critical": false,
+          "safeVisualKey": "bath_kit_safe",
+          "unsafeVisualKey": "bath_kit_unsafe",
+          "safeLabel": "All toiletries packed",
+          "unsafeLabel": "Shaver left inside",
+          "promptSafeOrUnsafe": "Was Bathroom Vanity all toiletries packed, or shaver left inside?",
+          "hintText": "Recall the Bathroom Vanity station: check whether it looked all toiletries packed.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "closet_hanger",
+          "label": "Closet Jacket",
+          "critical": true,
+          "safeVisualKey": "closet_hanger_safe",
+          "unsafeVisualKey": "closet_hanger_unsafe",
+          "safeLabel": "Packed in suitcase",
+          "unsafeLabel": "Hanging on rail",
+          "promptSafeOrUnsafe": "Was Closet Jacket packed in suitcase, or hanging on rail?",
+          "hintText": "Recall the Closet Jacket station: check whether it looked packed in suitcase.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "safe_empty",
+          "label": "Safe Emptied Check",
+          "critical": true,
+          "safeVisualKey": "safe_empty_safe",
+          "unsafeVisualKey": "safe_empty_unsafe",
+          "safeLabel": "Confirmed bare empty",
+          "unsafeLabel": "Cash envelope left",
+          "promptSafeOrUnsafe": "Was Safe Emptied Check confirmed bare empty, or cash envelope left?",
+          "hintText": "Recall the Safe Emptied Check station: check whether it looked confirmed bare empty.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "room_key_drop",
+          "label": "Desk Keycard Return",
+          "critical": false,
+          "safeVisualKey": "room_key_drop_safe",
+          "unsafeVisualKey": "room_key_drop_unsafe",
+          "safeLabel": "Handed at reception",
+          "unsafeLabel": "Still in pocket",
+          "promptSafeOrUnsafe": "Was Desk Keycard Return handed at reception, or still in pocket?",
+          "hintText": "Recall the Desk Keycard Return station: check whether it looked handed at reception.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-46-power-cut",
+      "title": "Leaving during a power cut",
+      "subtitle": "Whole street went dark. Unplug heavy loads before power surges!",
+      "observeSeconds": 7,
+      "departureSeconds": 38,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "geyser_mcb",
+          "label": "Geyser & AC Breaker",
+          "critical": true,
+          "safeVisualKey": "geyser_mcb_safe",
+          "unsafeVisualKey": "geyser_mcb_unsafe",
+          "safeLabel": "Tripped safely OFF",
+          "unsafeLabel": "Left ON for surge",
+          "promptSafeOrUnsafe": "Was Geyser & AC Breaker tripped safely off, or left on for surge?",
+          "hintText": "Recall the Geyser & AC Breaker station: check whether it looked tripped safely off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "candle_flame",
+          "label": "Emergency Candle",
+          "critical": true,
+          "safeVisualKey": "candle_flame_safe",
+          "unsafeVisualKey": "candle_flame_unsafe",
+          "safeLabel": "Snuffed out cold",
+          "unsafeLabel": "Lit near curtains",
+          "promptSafeOrUnsafe": "Was Emergency Candle snuffed out cold, or lit near curtains?",
+          "hintText": "Recall the Emergency Candle station: check whether it looked snuffed out cold.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "torch_pack",
+          "label": "Flashlight / Phone",
+          "critical": false,
+          "safeVisualKey": "torch_pack_safe",
+          "unsafeVisualKey": "torch_pack_unsafe",
+          "safeLabel": "Charged & packed",
+          "unsafeLabel": "Left on dark shelf",
+          "promptSafeOrUnsafe": "Was Flashlight / Phone charged & packed, or left on dark shelf?",
+          "hintText": "Recall the Flashlight / Phone station: check whether it looked charged & packed.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "fridge_sealed",
+          "label": "Freezer Door Seal",
+          "critical": false,
+          "safeVisualKey": "fridge_sealed_safe",
+          "unsafeVisualKey": "fridge_sealed_unsafe",
+          "safeLabel": "Closed tight",
+          "unsafeLabel": "Cracked open warm",
+          "promptSafeOrUnsafe": "Was Freezer Door Seal closed tight, or cracked open warm?",
+          "hintText": "Recall the Freezer Door Seal station: check whether it looked closed tight.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "inverter_sw",
+          "label": "Inverter Main Switch",
+          "critical": false,
+          "safeVisualKey": "inverter_sw_safe",
+          "unsafeVisualKey": "inverter_sw_unsafe",
+          "safeLabel": "Set to safe mode",
+          "unsafeLabel": "Overload red beep",
+          "promptSafeOrUnsafe": "Was Inverter Main Switch set to safe mode, or overload red beep?",
+          "hintText": "Recall the Inverter Main Switch station: check whether it looked set to safe mode.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-47-cooking-dinner",
+      "title": "Cooking dinner",
+      "subtitle": "Plate served in the living room. Double-check the kitchen range!",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "gas_stove",
+          "label": "Back Burner Knob",
+          "critical": true,
+          "safeVisualKey": "gas_stove_safe",
+          "unsafeVisualKey": "gas_stove_unsafe",
+          "safeLabel": "Upright · Flame OFF",
+          "unsafeLabel": "Simmer flame ON",
+          "promptSafeOrUnsafe": "Was Back Burner Knob upright · flame off, or simmer flame on?",
+          "hintText": "Recall the Back Burner Knob station: check whether it looked upright · flame off.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "exhaust_hood",
+          "label": "Chimney Exhaust",
+          "critical": false,
+          "safeVisualKey": "exhaust_hood_safe",
+          "unsafeVisualKey": "exhaust_hood_unsafe",
+          "safeLabel": "Switched OFF",
+          "unsafeLabel": "Roaring high speed",
+          "promptSafeOrUnsafe": "Was Chimney Exhaust switched off, or roaring high speed?",
+          "hintText": "Recall the Chimney Exhaust station: check whether it looked switched off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "oven_dial",
+          "label": "Oven Temp Dial",
+          "critical": true,
+          "safeVisualKey": "oven_dial_safe",
+          "unsafeVisualKey": "oven_dial_unsafe",
+          "safeLabel": "Dial 0 · Dark interior",
+          "unsafeLabel": "Red coil 200°C ON",
+          "promptSafeOrUnsafe": "Was Oven Temp Dial dial 0 · dark interior, or red coil 200°c on?",
+          "hintText": "Recall the Oven Temp Dial station: check whether it looked dial 0 · dark interior.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "towel_rack",
+          "label": "Dish Towel Distance",
+          "critical": false,
+          "safeVisualKey": "towel_rack_safe",
+          "unsafeVisualKey": "towel_rack_unsafe",
+          "safeLabel": "Hung on wall hook",
+          "unsafeLabel": "Draped near stove",
+          "promptSafeOrUnsafe": "Was Dish Towel Distance hung on wall hook, or draped near stove?",
+          "hintText": "Recall the Dish Towel Distance station: check whether it looked hung on wall hook.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "knife_edge",
+          "label": "Chef Knife",
+          "critical": false,
+          "safeVisualKey": "knife_edge_safe",
+          "unsafeVisualKey": "knife_edge_unsafe",
+          "safeLabel": "Safe in block",
+          "unsafeLabel": "Hanging off edge",
+          "promptSafeOrUnsafe": "Was Chef Knife safe in block, or hanging off edge?",
+          "hintText": "Recall the Chef Knife station: check whether it looked safe in block.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-48-rainy-night",
+      "title": "Preparing for a rainy night",
+      "subtitle": "Thunder rolling closer. Every window shut and plug sheltered?",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 5,
+      "clutterLevel": "high",
+      "visualTheme": "street_glare",
+      "objects": [
+        {
+          "id": "kitchen_window",
+          "label": "Side Window Sash",
+          "critical": true,
+          "safeVisualKey": "kitchen_window_safe",
+          "unsafeVisualKey": "kitchen_window_unsafe",
+          "safeLabel": "Locked weather-tight",
+          "unsafeLabel": "Tilted open · Rain",
+          "promptSafeOrUnsafe": "Was Side Window Sash locked weather-tight, or tilted open · rain?",
+          "hintText": "Recall the Side Window Sash station: check whether it looked locked weather-tight.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "balcony_clothes",
+          "label": "Drying Rack Clothes",
+          "critical": false,
+          "safeVisualKey": "balcony_clothes_safe",
+          "unsafeVisualKey": "balcony_clothes_unsafe",
+          "safeLabel": "Brought inside dry",
+          "unsafeLabel": "Soaking on line",
+          "promptSafeOrUnsafe": "Was Drying Rack Clothes brought inside dry, or soaking on line?",
+          "hintText": "Recall the Drying Rack Clothes station: check whether it looked brought inside dry.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "outdoor_plug",
+          "label": "Balcony Extension",
+          "critical": true,
+          "safeVisualKey": "outdoor_plug_safe",
+          "unsafeVisualKey": "outdoor_plug_unsafe",
+          "safeLabel": "Unplugged indoors",
+          "unsafeLabel": "Exposed wet socket",
+          "promptSafeOrUnsafe": "Was Balcony Extension unplugged indoors, or exposed wet socket?",
+          "hintText": "Recall the Balcony Extension station: check whether it looked unplugged indoors.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "roof_drain",
+          "label": "Terrace Drain Grate",
+          "critical": false,
+          "safeVisualKey": "roof_drain_safe",
+          "unsafeVisualKey": "roof_drain_unsafe",
+          "safeLabel": "Cleared of leaves",
+          "unsafeLabel": "Clogged pooling water",
+          "promptSafeOrUnsafe": "Was Terrace Drain Grate cleared of leaves, or clogged pooling water?",
+          "hintText": "Recall the Terrace Drain Grate station: check whether it looked cleared of leaves.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "umbrella_stand",
+          "label": "Doorway Mat & Umbrella",
+          "critical": false,
+          "safeVisualKey": "umbrella_stand_safe",
+          "unsafeVisualKey": "umbrella_stand_unsafe",
+          "safeLabel": "Ready by door",
+          "unsafeLabel": "Missing outside",
+          "promptSafeOrUnsafe": "Was Doorway Mat & Umbrella ready by door, or missing outside?",
+          "hintText": "Recall the Doorway Mat & Umbrella station: check whether it looked ready by door.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-49-guests",
+      "title": "Seeing off guests",
+      "subtitle": "Tail lights disappearing down the lane. Quiet check inside.",
+      "observeSeconds": 8,
+      "departureSeconds": 40,
+      "questionCount": 4,
+      "clutterLevel": "medium",
+      "visualTheme": "apartment",
+      "objects": [
+        {
+          "id": "front_deadbolt",
+          "label": "Front Entry Deadbolt",
+          "critical": true,
+          "safeVisualKey": "front_deadbolt_safe",
+          "unsafeVisualKey": "front_deadbolt_unsafe",
+          "safeLabel": "Locked double-turn",
+          "unsafeLabel": "Left unlatched open",
+          "promptSafeOrUnsafe": "Was Front Entry Deadbolt locked double-turn, or left unlatched open?",
+          "hintText": "Recall the Front Entry Deadbolt station: check whether it looked locked double-turn.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "gate_latch",
+          "label": "Main Compound Gate",
+          "critical": true,
+          "safeVisualKey": "gate_latch_safe",
+          "unsafeVisualKey": "gate_latch_unsafe",
+          "safeLabel": "Bolted shut",
+          "unsafeLabel": "Swinging in wind",
+          "promptSafeOrUnsafe": "Was Main Compound Gate bolted shut, or swinging in wind?",
+          "hintText": "Recall the Main Compound Gate station: check whether it looked bolted shut.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "guest_phone",
+          "label": "Guest Keys / Scarf",
+          "critical": false,
+          "safeVisualKey": "guest_phone_safe",
+          "unsafeVisualKey": "guest_phone_unsafe",
+          "safeLabel": "Returned before bye",
+          "unsafeLabel": "Still on sofa arm",
+          "promptSafeOrUnsafe": "Was Guest Keys / Scarf returned before bye, or still on sofa arm?",
+          "hintText": "Recall the Guest Keys / Scarf station: check whether it looked returned before bye.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "warm_kettle",
+          "label": "Tea Kettle Burner",
+          "critical": true,
+          "safeVisualKey": "warm_kettle_safe",
+          "unsafeVisualKey": "warm_kettle_unsafe",
+          "safeLabel": "Off & cooled",
+          "unsafeLabel": "Left simmering low",
+          "promptSafeOrUnsafe": "Was Tea Kettle Burner off & cooled, or left simmering low?",
+          "hintText": "Recall the Tea Kettle Burner station: check whether it looked off & cooled.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "lvl-50-going-to-bed",
+      "title": "Going to bed",
+      "subtitle": "Final check of the night. Lock up, kill the glare, sleep peacefully.",
+      "observeSeconds": 7,
+      "departureSeconds": 38,
+      "questionCount": 6,
+      "clutterLevel": "high",
+      "visualTheme": "cafe",
+      "objects": [
+        {
+          "id": "front_deadbolt",
+          "label": "Main Door Deadbolt",
+          "critical": true,
+          "safeVisualKey": "front_deadbolt_safe",
+          "unsafeVisualKey": "front_deadbolt_unsafe",
+          "safeLabel": "Locked horizontal",
+          "unsafeLabel": "Unlocked amber",
+          "promptSafeOrUnsafe": "Was Main Door Deadbolt locked horizontal, or unlocked amber?",
+          "hintText": "Recall the Main Door Deadbolt station: check whether it looked locked horizontal.",
+          "bounds": {
+            "x": 10,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "gas_stove",
+          "label": "Kitchen Gas Valve",
+          "critical": true,
+          "safeVisualKey": "gas_stove_safe",
+          "unsafeVisualKey": "gas_stove_unsafe",
+          "safeLabel": "Knob upright · OFF",
+          "unsafeLabel": "Tiny blue flame ON",
+          "promptSafeOrUnsafe": "Was Kitchen Gas Valve knob upright · off, or tiny blue flame on?",
+          "hintText": "Recall the Kitchen Gas Valve station: check whether it looked knob upright · off.",
+          "bounds": {
+            "x": 40,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "kitchen_window",
+          "label": "Balcony Latch",
+          "critical": true,
+          "safeVisualKey": "kitchen_window_safe",
+          "unsafeVisualKey": "kitchen_window_unsafe",
+          "safeLabel": "Locked sealed",
+          "unsafeLabel": "Ajar night breeze",
+          "promptSafeOrUnsafe": "Was Balcony Latch locked sealed, or ajar night breeze?",
+          "hintText": "Recall the Balcony Latch station: check whether it looked locked sealed.",
+          "bounds": {
+            "x": 70,
+            "y": 22,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "alarm_clock",
+          "label": "Morning Alarm",
+          "critical": true,
+          "safeVisualKey": "alarm_clock_safe",
+          "unsafeVisualKey": "alarm_clock_unsafe",
+          "safeLabel": "Set 7:00 AM ON",
+          "unsafeLabel": "Switched silent OFF",
+          "promptSafeOrUnsafe": "Was Morning Alarm set 7:00 am on, or switched silent off?",
+          "hintText": "Recall the Morning Alarm station: check whether it looked set 7:00 am on.",
+          "bounds": {
+            "x": 10,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "phone_charge",
+          "label": "Bedside Charger",
+          "critical": false,
+          "safeVisualKey": "phone_charge_safe",
+          "unsafeVisualKey": "phone_charge_unsafe",
+          "safeLabel": "Not under pillow",
+          "unsafeLabel": "Overheating under sheet",
+          "promptSafeOrUnsafe": "Was Bedside Charger not under pillow, or overheating under sheet?",
+          "hintText": "Recall the Bedside Charger station: check whether it looked not under pillow.",
+          "bounds": {
+            "x": 40,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        },
+        {
+          "id": "porch_light",
+          "label": "Hallway Lights",
+          "critical": false,
+          "safeVisualKey": "porch_light_safe",
+          "unsafeVisualKey": "porch_light_unsafe",
+          "safeLabel": "Dimmed OFF",
+          "unsafeLabel": "Bright ceiling glare",
+          "promptSafeOrUnsafe": "Was Hallway Lights dimmed off, or bright ceiling glare?",
+          "hintText": "Recall the Hallway Lights station: check whether it looked dimmed off.",
+          "bounds": {
+            "x": 70,
+            "y": 52,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "decoys": [
+        {
+          "id": "d1",
+          "label": "Clock",
+          "x": 50,
+          "y": 12
+        },
+        {
+          "id": "d2",
+          "label": "Plant",
+          "x": 8,
+          "y": 74
+        },
+        {
+          "id": "d3",
+          "label": "Mug",
+          "x": 90,
+          "y": 76
+        }
+      ]
+    }
+  ]
+}
