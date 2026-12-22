@@ -62,12 +62,12 @@ export function ScootyPickupGame({
 
   const phaseRef = useRef<L6Phase>('INTRO');
   const pausedRef = useRef(false);
-  const playerXRef = useRef(210);
-  const playerYRef = useRef(224);
-  const playerDirRef = useRef<Direction>('right');
+  const playerXRef = useRef(330);
+  const playerYRef = useRef(212);
+  const playerDirRef = useRef<Direction>('up');
   const playerMoodRef = useRef<CharacterMood>('idle');
-  const camXRef = useRef(120);
-  const camYRef = useRef(40);
+  const camXRef = useRef(135);
+  const camYRef = useRef(20);
   const keysRef = useRef<Set<string>>(new Set());
   const lastStepRef = useRef(0);
   const rideDistRef = useRef(0);
@@ -130,10 +130,12 @@ export function ScootyPickupGame({
     setScore(0);
     setRideProgress(0);
     setPaused(false);
-    playerXRef.current = 210;
-    playerYRef.current = 224;
-    playerDirRef.current = 'right';
+    playerXRef.current = 330;
+    playerYRef.current = 212;
+    playerDirRef.current = 'up';
     playerMoodRef.current = 'idle';
+    camXRef.current = 135;
+    camYRef.current = 20;
     rideDistRef.current = 0;
     scooterXRef.current = 140;
     setPhase('OBSERVE');

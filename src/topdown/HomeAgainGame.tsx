@@ -274,25 +274,52 @@ export function HomeAgainGame({
     (idx: number) => {
       const q = questions[qIndex];
       if (!q) return;
-      if (idx === q.correctIdx) {
-        topDownAudio.playCorrect();
-        setScore((s) => s + 120);
-      } else {
+
+      // Enforce real gameplay validation: dialogue answers cannot bypass unpacked items or open suitcase!
+      if (idx !== q.correctIdx) {
         topDownAudio.playWrong();
-        showToast(q.hint, 2400);
+        showToast(q.hint, 2800);
+        setPhase('OBSERVE');
+        setBagOpen(true);
+        return;
       }
+
+      topDownAudio.playCorrect();
+      setScore((s) => s + 120);
+
       if (qIndex + 1 < questions.length) {
         setQIndex((i) => i + 1);
-      } else {
-        topDownAudio.playVictory();
-        playerXRef.current = 396;
-        playerYRef.current = 290;
-        playerMoodRef.current = 'celebrating';
-        onLevelComplete();
-        setPhase('LEVEL_COMPLETE');
+        return;
       }
+
+      // Final real-state gate before allowing Level 5 completion
+      const missingItems = unpackItems.filter((i) => !i.unpacked);
+      if (missingItems.length > 0) {
+        topDownAudio.playWrong();
+        showToast(
+          `Still in suitcase: ${missingItems.map((m) => m.name).join(', ')}. Unpack them first!`,
+          3200,
+        );
+        setPhase('OBSERVE');
+        setBagOpen(true);
+        return;
+      }
+      if (!suitcaseClosed) {
+        topDownAudio.playWrong();
+        showToast('Please close your suitcase before finishing!', 2800);
+        setPhase('OBSERVE');
+        setBagOpen(true);
+        return;
+      }
+
+      topDownAudio.playVictory();
+      playerXRef.current = 396;
+      playerYRef.current = 290;
+      playerMoodRef.current = 'celebrating';
+      onLevelComplete();
+      setPhase('LEVEL_COMPLETE');
     },
-    [questions, qIndex, onLevelComplete, showToast],
+    [questions, qIndex, unpackItems, suitcaseClosed, onLevelComplete, showToast],
   );
 
   useEffect(() => {

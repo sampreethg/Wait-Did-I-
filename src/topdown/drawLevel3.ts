@@ -191,11 +191,30 @@ export function drawLevel3World(
   r(ctx, 266, 142, 26, 26, '#1f2937');
   r(ctx, 272, 148, 14, 14, '#475569');
 
-  // Mechanic NPC (animated nodding/working in repair bay)
-  const mechBob = Math.sin(t * 4) * 1.2;
-  r(ctx, 348, 108 + mechBob, 14, 14, '#1e3a8a'); // overalls
-  r(ctx, 349, 98 + mechBob, 12, 10, '#f5c69c');
-  r(ctx, 348, 94 + mechBob, 14, 5, '#dc2626'); // cap
+  // Mechanic NPC (clearly visible, grounded, holding a wrench in the repair bay)
+  const mechX = 355;
+  const mechY = 126;
+  const mechBob = Math.sin(t * 4) * 1.1;
+  ctx.fillStyle = 'rgba(20, 12, 8, 0.34)';
+  ctx.beginPath();
+  ctx.ellipse(mechX, mechY + 2, 9, 4.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Boots & legs
+  r(ctx, mechX - 6, mechY - 6 + mechBob, 5, 6, '#1f2937');
+  r(ctx, mechX + 1, mechY - 6 + mechBob, 5, 6, '#1f2937');
+  // Blue denim overalls + white shirt arms
+  r(ctx, mechX - 7, mechY - 19 + mechBob, 14, 14, '#1d4ed8');
+  r(ctx, mechX - 10, mechY - 17 + mechBob, 4, 8, '#f8fafc');
+  r(ctx, mechX + 6, mechY - 17 + mechBob, 4, 8, '#f8fafc');
+  // Wrench in right hand
+  r(ctx, mechX + 9, mechY - 16 + mechBob, 3, 10, '#cbd5e1');
+  r(ctx, mechX + 8, mechY - 18 + mechBob, 5, 3, '#94a3b8');
+  // Head, eyes & red mechanic cap
+  r(ctx, mechX - 6, mechY - 30 + mechBob, 12, 11, '#f5c69c');
+  r(ctx, mechX - 3, mechY - 25 + mechBob, 2, 2, '#1f120b');
+  r(ctx, mechX + 2, mechY - 25 + mechBob, 2, 2, '#1f120b');
+  r(ctx, mechX - 7, mechY - 34 + mechBob, 14, 5, '#dc2626');
+  r(ctx, mechX - 2, mechY - 31 + mechBob, 10, 2, '#991b1b');
 
   // Travel pouch / helmet bag sitting on repair bench edge until collected
   if (!bagCollected) {
