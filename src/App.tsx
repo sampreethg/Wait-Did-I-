@@ -1,6 +1,7 @@
 import { Lock, Play } from 'lucide-react';
 import { useState } from 'react';
 import { BusJourneyGame } from './topdown/BusJourneyGame';
+import { Chapter1Ending } from './topdown/Chapter1Ending';
 import { HomeAgainGame } from './topdown/HomeAgainGame';
 import { HotelCheckoutGame } from './topdown/HotelCheckoutGame';
 import { ScootyBreakdownGame } from './topdown/ScootyBreakdownGame';
@@ -18,7 +19,7 @@ interface StoryProgress {
   l6Done?: boolean;
 }
 
-type LevelView = 'MAP' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6';
+type LevelView = 'MAP' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6' | 'ENDING';
 
 function loadProg(): StoryProgress {
   try {
@@ -73,6 +74,15 @@ export function isStoryLevelUnlocked(
     case 'L6':
       return Boolean(
         prog.l1Done && prog.l2Done && prog.l3Done && prog.l4Done && prog.l5Done,
+      );
+    case 'ENDING':
+      return Boolean(
+        prog.l1Done &&
+          prog.l2Done &&
+          prog.l3Done &&
+          prog.l4Done &&
+          prog.l5Done &&
+          prog.l6Done,
       );
   }
 }
@@ -173,9 +183,17 @@ export function App() {
     return (
       <ScootyPickupGame
         onLevelComplete={() => markDone('l6Done')}
-        onReturnMenu={() => navigateTo('MAP')}
+        onReturnMenu={() => {
+          const done = Boolean(prog.l6Done);
+          if (done) navigateTo('ENDING');
+          else navigateTo('MAP');
+        }}
       />
     );
+  }
+
+  if (safeView === 'ENDING') {
+    return <Chapter1Ending onReturnMap={() => navigateTo('MAP')} />;
   }
 
   const cards: {
@@ -283,8 +301,19 @@ export function App() {
         </div>
 
         <p className="mt-5 font-retro text-lg text-[#6e4b30]">
-          Level 7: {prog.l6Done ? 'Unlocked — coming next!' : 'Complete Level 6 to unlock.'}
+          {prog.l6Done
+            ? 'Chapter 1 Complete! Chapter 2 — Coming Soon...'
+            : 'Complete all 6 levels to finish Chapter 1.'}
         </p>
+        {prog.l6Done && (
+          <button
+            type="button"
+            onClick={() => navigateTo('ENDING')}
+            className="mt-3 pixel-btn px-5 py-2 rounded-xl bg-[#f5b841] font-pixel text-[9px] text-[#2b1a10]"
+          >
+            REPLAY CHAPTER 1 ENDING
+          </button>
+        )}
       </div>
     </div>
   );
