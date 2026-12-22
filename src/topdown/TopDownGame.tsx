@@ -10,6 +10,7 @@ import {
   WORLD_H,
   WORLD_W,
 } from './houseMap';
+import { saveHomeDepartureStates } from './storyState';
 import type {
   AnswerRecord,
   CharacterMood,
@@ -180,6 +181,7 @@ export function TopDownGame({
         playerMoodRef.current = 'celebrating';
         topDownAudio.playVictory();
         setScore((s) => s + Math.round(tripClock * 10));
+        saveHomeDepartureStates(latestObjects);
         onLevelComplete?.();
         setPhase('LEVEL_COMPLETE');
       } else {

@@ -1,6 +1,7 @@
 import { Lock, Play } from 'lucide-react';
 import { useState } from 'react';
 import { BusJourneyGame } from './topdown/BusJourneyGame';
+import { HomeAgainGame } from './topdown/HomeAgainGame';
 import { HotelCheckoutGame } from './topdown/HotelCheckoutGame';
 import { ScootyBreakdownGame } from './topdown/ScootyBreakdownGame';
 import { TopDownGame } from './topdown/TopDownGame';
@@ -12,16 +13,28 @@ interface StoryProgress {
   l2Done: boolean;
   l3Done?: boolean;
   l4Done?: boolean;
+  l5Done?: boolean;
 }
+
+type LevelView = 'MAP' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5';
 
 function loadProg(): StoryProgress {
   try {
     const raw = localStorage.getItem(PROG_KEY);
-    if (raw) return JSON.parse(raw) as StoryProgress;
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<StoryProgress>;
+      return {
+        l1Done: Boolean(parsed.l1Done),
+        l2Done: Boolean(parsed.l2Done),
+        l3Done: Boolean(parsed.l3Done),
+        l4Done: Boolean(parsed.l4Done),
+        l5Done: Boolean(parsed.l5Done),
+      };
+    }
   } catch {
     // ignore
   }
-  return { l1Done: false, l2Done: false, l3Done: false, l4Done: false };
+  return { l1Done: false, l2Done: false, l3Done: false, l4Done: false, l5Done: false };
 }
 
 function saveProg(p: StoryProgress) {
@@ -32,186 +45,215 @@ function saveProg(p: StoryProgress) {
   }
 }
 
-export function App() {
-  const [view, setView] = useState<'MAP' | 'L1' | 'L2' | 'L3' | 'L4'>('L1');
-  const [prog, setProg] = useState<StoryProgress>(loadProg);
+export function isStoryLevelUnlocked(
+  level: Exclude<LevelView, 'MAP'>,
+  prog: StoryProgress,
+): boolean {
+  switch (level) {
+    case 'L1':
+      return true;
+    case 'L2':
+      return Boolean(prog.l1Done);
+    case 'L3':
+      return Boolean(prog.l1Done && prog.l2Done);
+    case 'L4':
+      return Boolean(prog.l1Done && prog.l2Done && prog.l3Done);
+    case 'L5':
+      return Boolean(prog.l1Done && prog.l2Done && prog.l3Done && prog.l4Done);
+  }
+}
 
-  const markDone = (key: keyof StoryProgress) => {
-    setProg((prev) => {
-      const next = { ...prev, [key]: true };
-      saveProg(next);
-      return next;
-    });
+export function App() {
+  const [view, setView] = useState<LevelView>('L1');
+  const [prog, setProg] = useState<StoryProgress>(loadProg);
+  const [lockNotice, setLockNotice] = useState<string | null>(null);
+
+  const showLockMessage = () => {
+    setLockNotice('Complete the previous level to unlock this level.');
+    window.setTimeout(() => setLockNotice(null), 2600);
   };
 
-  if (view === 'L1') {
+  /**
+   * Single guarded navigation gate: every level switch checks strict sequential unlock.
+   */
+  const navigateTo = (target: LevelView, overrideProg?: StoryProgress) => {
+    const checkProg = overrideProg ?? prog;
+    if (target !== 'MAP' && !isStoryLevelUnlocked(target, checkProg)) {
+      showLockMessage();
+      return;
+    }
+    setLockNotice(null);
+    setView(target);
+  };
+
+  const markDone = (key: keyof StoryProgress): StoryProgress => {
+    const next: StoryProgress = { ...prog, [key]: true };
+    setProg(next);
+    saveProg(next);
+    return next;
+  };
+
+  const completedCount = [
+    prog.l1Done,
+    prog.l2Done,
+    prog.l3Done,
+    prog.l4Done,
+    prog.l5Done,
+  ].filter(Boolean).length;
+
+  // Enforce guard even if state somehow pointed at a locked level
+  const safeView: LevelView =
+    view !== 'MAP' && !isStoryLevelUnlocked(view, prog) ? 'MAP' : view;
+
+  if (safeView === 'L1') {
     return (
       <TopDownGame
         onLevelComplete={() => markDone('l1Done')}
-        onNextLevel={() => setView('L2')}
-        onJourneyMap={() => setView('MAP')}
+        onNextLevel={() => {
+          const updated = markDone('l1Done');
+          navigateTo('L2', updated);
+        }}
+        onJourneyMap={() => navigateTo('MAP')}
       />
     );
   }
 
-  if (view === 'L2') {
+  if (safeView === 'L2') {
     return (
       <HotelCheckoutGame
         onLevelComplete={() => markDone('l2Done')}
-        onReturnMenu={() => setView('MAP')}
+        onReturnMenu={() => navigateTo('MAP')}
       />
     );
   }
 
-  if (view === 'L3') {
+  if (safeView === 'L3') {
     return (
       <ScootyBreakdownGame
         onLevelComplete={() => markDone('l3Done')}
-        onReturnMenu={() => setView('MAP')}
+        onReturnMenu={() => navigateTo('MAP')}
       />
     );
   }
 
-  if (view === 'L4') {
+  if (safeView === 'L4') {
     return (
       <BusJourneyGame
         onLevelComplete={() => markDone('l4Done')}
-        onReturnMenu={() => setView('MAP')}
+        onReturnMenu={() => navigateTo('MAP')}
       />
     );
   }
+
+  if (safeView === 'L5') {
+    return (
+      <HomeAgainGame
+        onLevelComplete={() => markDone('l5Done')}
+        onReturnMenu={() => navigateTo('MAP')}
+      />
+    );
+  }
+
+  const cards: {
+    id: Exclude<LevelView, 'MAP'>;
+    num: string;
+    title: string;
+    done: boolean;
+    activeClass: string;
+  }[] = [
+    {
+      id: 'L1',
+      num: 'LVL 01',
+      title: 'Leaving Home',
+      done: Boolean(prog.l1Done),
+      activeClass: 'bg-[#fff4dc] text-[#3d2618]',
+    },
+    {
+      id: 'L2',
+      num: 'LVL 02',
+      title: 'Hotel Checkout',
+      done: Boolean(prog.l2Done),
+      activeClass: 'bg-[#e0f2fe] text-[#1e3a5f]',
+    },
+    {
+      id: 'L3',
+      num: 'LVL 03',
+      title: 'Scooty Breakdown',
+      done: Boolean(prog.l3Done),
+      activeClass: 'bg-[#fef3c7] text-[#78350f]',
+    },
+    {
+      id: 'L4',
+      num: 'LVL 04',
+      title: 'Bus Journey',
+      done: Boolean(prog.l4Done),
+      activeClass: 'bg-[#dbeafe] text-[#1e3a8a]',
+    },
+    {
+      id: 'L5',
+      num: 'LVL 05',
+      title: 'Home Again',
+      done: Boolean(prog.l5Done),
+      activeClass: 'bg-[#dcfce7] text-[#14532d]',
+    },
+  ];
 
   return (
     <div className="h-screen w-screen bg-[#26170e] flex items-center justify-center p-4">
       <div className="pixel-card max-w-4xl w-full rounded-2xl p-6 sm:p-8 text-center animate-bubble">
-        <p className="font-pixel text-[10px] text-[#b84c35]">WAIT, DID I? · JOURNEY MAP</p>
+        <p className="font-pixel text-[10px] text-[#b84c35]">
+          WAIT, DID I? · JOURNEY MAP · {completedCount}/5 COMPLETED
+        </p>
         <h1 className="font-pixel text-xl sm:text-2xl text-[#3d2618] mt-2">
           Your Trip Story
         </h1>
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left">
-          {/* Level 1 */}
-          <button
-            type="button"
-            onClick={() => setView('L1')}
-            className="pixel-btn rounded-xl p-4 bg-[#fff4dc] text-[#3d2618] flex flex-col justify-between gap-3"
-          >
-            <div>
-              <span className="font-pixel text-[8px] text-[#b84c35]">
-                LVL 01 {prog.l1Done ? '· DONE' : ''}
-              </span>
-              <p className="font-retro text-2xl font-bold mt-1 leading-tight">
-                Leaving Home
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1 font-pixel text-[8px] text-[#2e7d32]">
-              <Play className="w-3 h-3 fill-current" /> PLAY
-            </span>
-          </button>
-
-          {/* Level 2 */}
-          <button
-            type="button"
-            disabled={!prog.l1Done}
-            onClick={() => setView('L2')}
-            className={`pixel-btn rounded-xl p-4 flex flex-col justify-between gap-3 ${
-              prog.l1Done
-                ? 'bg-[#e0f2fe] text-[#1e3a5f]'
-                : 'bg-[#d6ccc2] text-[#6b5c50] opacity-70 cursor-not-allowed'
-            }`}
-          >
-            <div>
-              <span className="font-pixel text-[8px]">
-                LVL 02 {prog.l2Done ? '· DONE' : ''}
-              </span>
-              <p className="font-retro text-2xl font-bold mt-1 leading-tight">
-                Hotel Checkout
-              </p>
-            </div>
-            {prog.l1Done ? (
-              <span className="inline-flex items-center gap-1 font-pixel text-[8px] text-[#0369a1]">
-                <Play className="w-3 h-3 fill-current" /> PLAY
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 font-pixel text-[8px]">
-                <Lock className="w-3 h-3" /> LVL 1
-              </span>
-            )}
-          </button>
-
-          {/* Level 3 */}
-          <button
-            type="button"
-            disabled={!prog.l2Done}
-            onClick={() => setView('L3')}
-            className={`pixel-btn rounded-xl p-4 flex flex-col justify-between gap-3 ${
-              prog.l2Done
-                ? 'bg-[#fef3c7] text-[#78350f]'
-                : 'bg-[#d6ccc2] text-[#6b5c50] opacity-70 cursor-not-allowed'
-            }`}
-          >
-            <div>
-              <span className="font-pixel text-[8px]">
-                LVL 03 {prog.l3Done ? '· DONE' : ''}
-              </span>
-              <p className="font-retro text-2xl font-bold mt-1 leading-tight">
-                Scooty Breakdown
-              </p>
-            </div>
-            {prog.l2Done ? (
-              <span className="inline-flex items-center gap-1 font-pixel text-[8px] text-[#b45309]">
-                <Play className="w-3 h-3 fill-current" /> PLAY
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 font-pixel text-[8px]">
-                <Lock className="w-3 h-3" /> LVL 2
-              </span>
-            )}
-          </button>
-
-          {/* Level 4 */}
-          <button
-            type="button"
-            disabled={!prog.l3Done}
-            onClick={() => setView('L4')}
-            className={`pixel-btn rounded-xl p-4 flex flex-col justify-between gap-3 ${
-              prog.l3Done
-                ? 'bg-[#dbeafe] text-[#1e3a8a]'
-                : 'bg-[#d6ccc2] text-[#6b5c50] opacity-70 cursor-not-allowed'
-            }`}
-          >
-            <div>
-              <span className="font-pixel text-[8px]">
-                LVL 04 {prog.l4Done ? '· DONE' : ''}
-              </span>
-              <p className="font-retro text-2xl font-bold mt-1 leading-tight">
-                Bus Journey
-              </p>
-            </div>
-            {prog.l3Done ? (
-              <span className="inline-flex items-center gap-1 font-pixel text-[8px] text-[#1d4ed8]">
-                <Play className="w-3 h-3 fill-current" /> PLAY
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 font-pixel text-[8px]">
-                <Lock className="w-3 h-3" /> LVL 3
-              </span>
-            )}
-          </button>
-
-          {/* Level 5 */}
-          <div className="rounded-xl p-4 border-[3px] border-[#3d2618] bg-[#c7bfb5] text-[#574d44] opacity-70 flex flex-col justify-between gap-3">
-            <div>
-              <span className="font-pixel text-[8px]">LVL 05</span>
-              <p className="font-retro text-2xl font-bold mt-1 leading-tight">
-                Home Again
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1 font-pixel text-[8px]">
-              <Lock className="w-3 h-3" /> {prog.l4Done ? 'UNLOCKED' : 'LOCKED'}
-            </span>
+        {lockNotice && (
+          <div className="mt-4 inline-block px-4 py-2 rounded-lg bg-[#3d2618] text-[#ffe07a] border-2 border-[#ffe07a] font-retro text-xl animate-bubble">
+            {lockNotice}
           </div>
+        )}
+
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left">
+          {cards.map((c) => {
+            const unlocked = isStoryLevelUnlocked(c.id, prog);
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-disabled={!unlocked}
+                onClick={() => navigateTo(c.id)}
+                className={`pixel-btn rounded-xl p-4 flex flex-col justify-between gap-3 ${
+                  unlocked
+                    ? c.activeClass
+                    : 'bg-[#d6ccc2] text-[#6b5c50] opacity-75 cursor-not-allowed'
+                }`}
+              >
+                <div>
+                  <span className="font-pixel text-[8px]">
+                    {c.num} {c.done ? '· DONE' : ''}
+                  </span>
+                  <p className="font-retro text-2xl font-bold mt-1 leading-tight">
+                    {c.title}
+                  </p>
+                </div>
+                {unlocked ? (
+                  <span className="inline-flex items-center gap-1 font-pixel text-[8px] text-[#15803d]">
+                    <Play className="w-3 h-3 fill-current" /> PLAY
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 font-pixel text-[8px]">
+                    <Lock className="w-3 h-3" /> LOCKED
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
+
+        <p className="mt-5 font-retro text-lg text-[#6e4b30]">
+          Level 6: {prog.l5Done ? 'Unlocked — coming next!' : 'Complete Level 5 to unlock.'}
+        </p>
       </div>
     </div>
   );

@@ -109,7 +109,10 @@ export function drawLevel3World(
   playerY: number,
   playerDir: Direction,
   playerMood: CharacterMood,
+  scootyX: number,
+  scootyY: number,
   scootyParkedAtShop: boolean,
+  pushingScooty: boolean,
   bagCollected: boolean,
   busX: number,
   busVisible: boolean,
@@ -147,16 +150,16 @@ export function drawLevel3World(
   r(ctx, 34, 68, 44, 34, '#3d7a36');
   r(ctx, 42, 58, 28, 16, '#569c4d');
 
-  // Scooty position (either broken on roadside x:124 OR parked inside garage x:388)
-  const sx = scootyParkedAtShop ? 388 : 124;
-  const sy = scootyParkedAtShop ? 148 : 226;
+  // Scooty rendered at its ACTUAL live world position (pushed physically by player!)
+  const sx = scootyX;
+  const sy = scootyY;
   ctx.fillStyle = 'rgba(20,12,8,0.28)';
   ctx.fillRect(sx - 20, sy + 2, 42, 8);
   r(ctx, sx - 18, sy - 10, 36, 14, '#d94f3d');
   r(ctx, sx - 12, sy - 14, 18, 5, '#3d2618');
   r(ctx, sx + 10, sy - 20, 8, 18, '#d94f3d');
   r(ctx, sx + 16, sy - 18, 5, 5, '#fff2b2');
-  if (!scootyParkedAtShop) {
+  if (!scootyParkedAtShop && !pushingScooty) {
     // Little smoke wisp showing breakdown on roadside
     const sp = (t * 10) % 12;
     r(ctx, sx - 24 - sp, sy - 12 - sp * 0.4, 8, 6, 'rgba(80,75,70,0.65)');

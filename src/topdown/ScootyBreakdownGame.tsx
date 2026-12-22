@@ -4,6 +4,7 @@ import { topDownAudio } from './audio';
 import { moveWithCollisions } from './collision';
 import { drawIntroRideScene, drawLevel3World, L3_WALLS, L3_WORLD_H, L3_WORLD_W } from './drawLevel3';
 import { RENDER_SCALE, VH, VW } from './drawTopDown';
+import { saveScootyAtWorkshop } from './storyState';
 import type { CharacterMood, Direction } from './types';
 
 type L3Phase =
@@ -68,6 +69,9 @@ export function ScootyBreakdownGame({
   const busXRef = useRef(640);
   const busVisibleRef = useRef(true);
   const scootyParkedRef = useRef(false);
+  const pushingScootyRef = useRef(false);
+  const scootyXRef = useRef(124);
+  const scootyYRef = useRef(226);
   const bagCollectedRef = useRef(false);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -129,8 +133,11 @@ export function ScootyBreakdownGame({
     playerMoodRef.current = 'idle';
     busXRef.current = 640;
     busVisibleRef.current = true;
+    scootyXRef.current = 124;
+    scootyYRef.current = 226;
+    pushingScootyRef.current = false;
     setPhase('OBSERVE');
-    showToast('Inspect your scooty, visit the repair shop, then catch Bus #42!', 2600);
+    showToast('Press E by your scooty to push it to the repair shop!', 2800);
   }, [showToast]);
 
   const buildQuestions = useCallback((): L3Question[] => {
@@ -184,20 +191,30 @@ export function ScootyBreakdownGame({
     const px = playerXRef.current;
     const py = playerYRef.current;
 
-    // 1. Inspect broken scooty on roadside
-    if (!scootyParked && Math.hypot(124 - px, 226 - py) <= 52) {
+    // 1. Inspect / begin pushing broken scooty on roadside
+    if (!scootyParked && !pushingScootyRef.current && Math.hypot(scootyXRef.current - px, scootyYRef.current - py) <= 52) {
       topDownAudio.playWrong();
       setScootyInspected(true);
+      pushingScootyRef.current = true;
       setScore((s) => s + 50);
-      showToast('The scooty won\'t start! Better take it to the repair shop.', 2600);
+      showToast('Won\'t start! Pushing the scooty to the repair shop...', 2600);
       return;
     }
 
-    // 2. Talk to mechanic inside repair shop
-    if (Math.hypot(355 - px, 118 - py) <= 56) {
+    // 2. Talk to mechanic inside repair shop (must bring the scooty to the workshop!)
+    if (Math.hypot(355 - px, 118 - py) <= 68) {
+      if (!scootyParked && !pushingScootyRef.current && scootyXRef.current < 245) {
+        topDownAudio.playWrong();
+        showToast('Bring your scooty here first! Walk back & press E beside it.', 2600);
+        return;
+      }
       topDownAudio.playSwitch();
+      pushingScootyRef.current = false;
+      scootyXRef.current = 388;
+      scootyYRef.current = 148;
       setSpokeToMechanic(true);
       setScootyParked(true);
+      saveScootyAtWorkshop(true);
       setScore((s) => s + 150);
       setDialogue([
         'You: "My scooty suddenly stopped working. Can you check it?"',
@@ -352,7 +369,14 @@ export function ScootyBreakdownGame({
             );
             playerXRef.current = moved.x;
             playerYRef.current = moved.y;
-            playerMoodRef.current = 'walking';
+            if (pushingScootyRef.current && !scootyParkedRef.current) {
+              // Keep the scooty physically connected beside/ahead of the player!
+              const offX = playerDirRef.current === 'left' ? -22 : playerDirRef.current === 'right' ? 22 : 16;
+              const offY = playerDirRef.current === 'up' ? -12 : playerDirRef.current === 'down' ? 12 : 0;
+              scootyXRef.current = Math.max(36, Math.min(L3_WORLD_W - 36, moved.x + offX));
+              scootyYRef.current = Math.max(36, Math.min(L3_WORLD_H - 36, moved.y + offY));
+            }
+            playerMoodRef.current = pushingScootyRef.current ? 'sweating' : 'walking';
             if (now - lastStepRef.current > 240) {
               lastStepRef.current = now;
               topDownAudio.playFootstep(playerYRef.current > 205);
@@ -391,7 +415,10 @@ export function ScootyBreakdownGame({
           cur === 'BUS_DEPART' || cur === 'LEVEL_COMPLETE' ? 236 : playerYRef.current,
           playerDirRef.current,
           playerMoodRef.current,
+          scootyXRef.current,
+          scootyYRef.current,
           scootyParkedRef.current,
+          pushingScootyRef.current,
           bagCollectedRef.current,
           busXRef.current,
           busVisibleRef.current,
