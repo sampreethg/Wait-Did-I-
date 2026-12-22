@@ -1,9 +1,14 @@
-import { Lock, Play } from 'lucide-react';
+import { Lock, MessageSquareHeart, Play } from 'lucide-react';
 import { useState } from 'react';
 import { BusJourneyGame } from './topdown/BusJourneyGame';
 import { Chapter1Ending } from './topdown/Chapter1Ending';
 import { HomeAgainGame } from './topdown/HomeAgainGame';
 import { HotelCheckoutGame } from './topdown/HotelCheckoutGame';
+import { PlayerFeedbackModal } from './topdown/PlayerFeedbackModal';
+import {
+  loadStoredRegistration,
+  PlayerRegistrationModal,
+} from './topdown/PlayerRegistrationModal';
 import { ScootyBreakdownGame } from './topdown/ScootyBreakdownGame';
 import { ScootyPickupGame } from './topdown/ScootyPickupGame';
 import { TopDownGame } from './topdown/TopDownGame';
@@ -88,9 +93,26 @@ export function isStoryLevelUnlocked(
 }
 
 export function App() {
+  const [regInfo, setRegInfo] = useState(() => loadStoredRegistration());
+  const [guestMode, setGuestMode] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [view, setView] = useState<LevelView>('L1');
   const [prog, setProg] = useState<StoryProgress>(loadProg);
   const [lockNotice, setLockNotice] = useState<string | null>(null);
+
+  if (!regInfo.registered && !guestMode) {
+    return (
+      <PlayerRegistrationModal
+        onComplete={(playerName, isGuest) => {
+          if (isGuest) {
+            setGuestMode(true);
+          } else {
+            setRegInfo({ registered: true, playerName });
+          }
+        }}
+      />
+    );
+  }
 
   const showLockMessage = () => {
     setLockNotice('Complete the previous level to unlock this level.');
@@ -193,7 +215,12 @@ export function App() {
   }
 
   if (safeView === 'ENDING') {
-    return <Chapter1Ending onReturnMap={() => navigateTo('MAP')} />;
+    return (
+      <Chapter1Ending
+        playerName={regInfo.playerName}
+        onReturnMap={() => navigateTo('MAP')}
+      />
+    );
   }
 
   const cards: {
@@ -305,16 +332,33 @@ export function App() {
             ? 'Chapter 1 Complete! Chapter 2 — Coming Soon...'
             : 'Complete all 6 levels to finish Chapter 1.'}
         </p>
-        {prog.l6Done && (
+        <div className="mt-3 flex flex-wrap justify-center gap-3">
+          {prog.l6Done && (
+            <button
+              type="button"
+              onClick={() => navigateTo('ENDING')}
+              className="pixel-btn px-5 py-2 rounded-xl bg-[#f5b841] font-pixel text-[9px] text-[#2b1a10]"
+            >
+              REPLAY CHAPTER 1 ENDING
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => navigateTo('ENDING')}
-            className="mt-3 pixel-btn px-5 py-2 rounded-xl bg-[#f5b841] font-pixel text-[9px] text-[#2b1a10]"
+            onClick={() => setFeedbackOpen(true)}
+            className="pixel-btn px-5 py-2 rounded-xl bg-[#fff4dc] font-pixel text-[9px] text-[#3d2618] inline-flex items-center gap-1.5"
           >
-            REPLAY CHAPTER 1 ENDING
+            <MessageSquareHeart className="w-3.5 h-3.5 text-[#b84c35]" />
+            SEND FEEDBACK
           </button>
-        )}
+        </div>
       </div>
+
+      {feedbackOpen && (
+        <PlayerFeedbackModal
+          defaultName={regInfo.playerName}
+          onClose={() => setFeedbackOpen(false)}
+        />
+      )}
     </div>
   );
 }

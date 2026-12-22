@@ -1,7 +1,8 @@
-import { Phone, Sparkles } from 'lucide-react';
+import { MessageSquareHeart, Phone, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { topDownAudio } from './audio';
 import { drawTopDownPlayer, RENDER_SCALE, VH, VW } from './drawTopDown';
+import { PlayerFeedbackModal } from './PlayerFeedbackModal';
 
 type EndingBeat = 'ARRIVAL' | 'PHONE_CALL' | 'FADE' | 'CHAPTER_COMPLETE' | 'TEASER';
 
@@ -15,13 +16,15 @@ const RECAP_ITEMS = [
 ];
 
 interface Chapter1EndingProps {
+  playerName?: string;
   onReturnMap: () => void;
 }
 
-export function Chapter1Ending({ onReturnMap }: Chapter1EndingProps) {
+export function Chapter1Ending({ playerName, onReturnMap }: Chapter1EndingProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [beat, setBeat] = useState<EndingBeat>('ARRIVAL');
   const [callStep, setCallStep] = useState(0);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   useEffect(() => {
     topDownAudio.playVictory();
@@ -225,15 +228,32 @@ export function Chapter1Ending({ onReturnMap }: Chapter1EndingProps) {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setBeat('TEASER')}
-              className="mt-6 pixel-btn px-7 py-3 rounded-xl bg-[#f5b841] hover:bg-[#ffc959] text-[#2b1a10] font-pixel text-[10px]"
-            >
-              NEXT →
-            </button>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                className="pixel-btn px-5 py-3 rounded-xl bg-[#fff4dc] text-[#3d2618] font-pixel text-[9px] inline-flex items-center gap-1.5"
+              >
+                <MessageSquareHeart className="w-3.5 h-3.5 text-[#b84c35]" />
+                FEEDBACK
+              </button>
+              <button
+                type="button"
+                onClick={() => setBeat('TEASER')}
+                className="pixel-btn px-7 py-3 rounded-xl bg-[#f5b841] hover:bg-[#ffc959] text-[#2b1a10] font-pixel text-[10px]"
+              >
+                NEXT →
+              </button>
+            </div>
           </div>
         </div>
+      )}
+
+      {feedbackOpen && (
+        <PlayerFeedbackModal
+          defaultName={playerName}
+          onClose={() => setFeedbackOpen(false)}
+        />
       )}
 
       {/* Beat 4: Atmospheric Chapter 2 Teaser */}
