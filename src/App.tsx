@@ -4,6 +4,7 @@ import { BusJourneyGame } from './topdown/BusJourneyGame';
 import { HomeAgainGame } from './topdown/HomeAgainGame';
 import { HotelCheckoutGame } from './topdown/HotelCheckoutGame';
 import { ScootyBreakdownGame } from './topdown/ScootyBreakdownGame';
+import { ScootyPickupGame } from './topdown/ScootyPickupGame';
 import { TopDownGame } from './topdown/TopDownGame';
 
 const PROG_KEY = 'wait-did-i-story-prog-v1';
@@ -14,9 +15,10 @@ interface StoryProgress {
   l3Done?: boolean;
   l4Done?: boolean;
   l5Done?: boolean;
+  l6Done?: boolean;
 }
 
-type LevelView = 'MAP' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5';
+type LevelView = 'MAP' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6';
 
 function loadProg(): StoryProgress {
   try {
@@ -29,12 +31,20 @@ function loadProg(): StoryProgress {
         l3Done: Boolean(parsed.l3Done),
         l4Done: Boolean(parsed.l4Done),
         l5Done: Boolean(parsed.l5Done),
+        l6Done: Boolean(parsed.l6Done),
       };
     }
   } catch {
     // ignore
   }
-  return { l1Done: false, l2Done: false, l3Done: false, l4Done: false, l5Done: false };
+  return {
+    l1Done: false,
+    l2Done: false,
+    l3Done: false,
+    l4Done: false,
+    l5Done: false,
+    l6Done: false,
+  };
 }
 
 function saveProg(p: StoryProgress) {
@@ -60,6 +70,10 @@ export function isStoryLevelUnlocked(
       return Boolean(prog.l1Done && prog.l2Done && prog.l3Done);
     case 'L5':
       return Boolean(prog.l1Done && prog.l2Done && prog.l3Done && prog.l4Done);
+    case 'L6':
+      return Boolean(
+        prog.l1Done && prog.l2Done && prog.l3Done && prog.l4Done && prog.l5Done,
+      );
   }
 }
 
@@ -99,6 +113,7 @@ export function App() {
     prog.l3Done,
     prog.l4Done,
     prog.l5Done,
+    prog.l6Done,
   ].filter(Boolean).length;
 
   // Enforce guard even if state somehow pointed at a locked level
@@ -154,6 +169,15 @@ export function App() {
     );
   }
 
+  if (safeView === 'L6') {
+    return (
+      <ScootyPickupGame
+        onLevelComplete={() => markDone('l6Done')}
+        onReturnMenu={() => navigateTo('MAP')}
+      />
+    );
+  }
+
   const cards: {
     id: Exclude<LevelView, 'MAP'>;
     num: string;
@@ -196,13 +220,20 @@ export function App() {
       done: Boolean(prog.l5Done),
       activeClass: 'bg-[#dcfce7] text-[#14532d]',
     },
+    {
+      id: 'L6',
+      num: 'LVL 06',
+      title: 'Scooty Back',
+      done: Boolean(prog.l6Done),
+      activeClass: 'bg-[#fde68a] text-[#78350f]',
+    },
   ];
 
   return (
     <div className="h-screen w-screen bg-[#26170e] flex items-center justify-center p-4">
-      <div className="pixel-card max-w-4xl w-full rounded-2xl p-6 sm:p-8 text-center animate-bubble">
+      <div className="pixel-card max-w-5xl w-full rounded-2xl p-6 sm:p-8 text-center animate-bubble">
         <p className="font-pixel text-[10px] text-[#b84c35]">
-          WAIT, DID I? · JOURNEY MAP · {completedCount}/5 COMPLETED
+          WAIT, DID I? · JOURNEY MAP · {completedCount}/6 COMPLETED
         </p>
         <h1 className="font-pixel text-xl sm:text-2xl text-[#3d2618] mt-2">
           Your Trip Story
@@ -214,7 +245,7 @@ export function App() {
           </div>
         )}
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-left">
           {cards.map((c) => {
             const unlocked = isStoryLevelUnlocked(c.id, prog);
             return (
@@ -252,7 +283,7 @@ export function App() {
         </div>
 
         <p className="mt-5 font-retro text-lg text-[#6e4b30]">
-          Level 6: {prog.l5Done ? 'Unlocked — coming next!' : 'Complete Level 5 to unlock.'}
+          Level 7: {prog.l6Done ? 'Unlocked — coming next!' : 'Complete Level 6 to unlock.'}
         </p>
       </div>
     </div>
