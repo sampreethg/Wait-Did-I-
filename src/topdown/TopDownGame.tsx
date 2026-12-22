@@ -28,7 +28,17 @@ const TRIP_CLOCK_START = 135;
 const UTURN_PENALTY = 10;
 const FIX_PENALTY = 4;
 
-export function TopDownGame() {
+interface TopDownGameProps {
+  onLevelComplete?: () => void;
+  onNextLevel?: () => void;
+  onJourneyMap?: () => void;
+}
+
+export function TopDownGame({
+  onLevelComplete,
+  onNextLevel,
+  onJourneyMap,
+}: TopDownGameProps = {}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [phase, setPhase] = useState<GamePhase>('MENU');
@@ -170,6 +180,7 @@ export function TopDownGame() {
         playerMoodRef.current = 'celebrating';
         topDownAudio.playVictory();
         setScore((s) => s + Math.round(tripClock * 10));
+        onLevelComplete?.();
         setPhase('LEVEL_COMPLETE');
       } else {
         const missed = remaining[0];
@@ -1073,13 +1084,33 @@ export function TopDownGame() {
               </div>
             </div>
             <p className="font-retro text-lg text-[#6e4b30] mt-2">U-turns: {uturns}</p>
-            <button
-              type="button"
-              onClick={resetAndStart}
-              className="mt-4 pixel-btn px-7 py-3 rounded-xl bg-[#f5b841] hover:bg-[#ffc959] text-[#2b1a10] font-pixel text-[10px]"
-            >
-              ↻ PLAY AGAIN
-            </button>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                onClick={resetAndStart}
+                className="pixel-btn px-5 py-2.5 rounded-xl bg-[#fff4dc] text-[#3d2618] font-pixel text-[9px]"
+              >
+                ↻ REPLAY
+              </button>
+              {onNextLevel && (
+                <button
+                  type="button"
+                  onClick={onNextLevel}
+                  className="pixel-btn px-6 py-2.5 rounded-xl bg-[#f5b841] hover:bg-[#ffc959] text-[#2b1a10] font-pixel text-[9px]"
+                >
+                  LEVEL 02 →
+                </button>
+              )}
+              {onJourneyMap && (
+                <button
+                  type="button"
+                  onClick={onJourneyMap}
+                  className="pixel-btn px-4 py-2.5 rounded-xl bg-[#e2e8f0] text-[#3d2618] font-pixel text-[9px]"
+                >
+                  MAP
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
